@@ -54,7 +54,7 @@ Before installing OpenVINO, see the
    ```bash
    cd <user_home>/Downloads
    ```
-4. Download the [OpenVINO Runtime archive file for your system](https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/),
+4. Download the [OpenVINO Runtime archive file for your system](https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/),
    extract the files, rename the extracted folder and move it to the desired path:
    
    <Tabs>
@@ -62,60 +62,60 @@ Before installing OpenVINO, see the
      <Tabs>
        <TabItem value="ubuntu-26" label="Ubuntu 26.04">
        ```bash
-       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_ubuntu26_2026.4.1.22982.07f9c262b05_x86_64.tgz --output openvino_2026.4.1.tgz
-       tar -xf openvino_2026.4.1.tgz
-       sudo mv openvino_toolkit_ubuntu26_2026.4.1.22982.07f9c262b05_x86_64 /opt/intel/openvino_2026.4.1
+       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_ubuntu26_2026.5.0.23836.73088206582_x86_64.tgz --output openvino_2026.5.0.tgz
+       tar -xf openvino_2026.5.0.tgz
+       sudo mv openvino_toolkit_ubuntu26_2026.5.0.23836.73088206582_x86_64 /opt/intel/openvino_2026.5.0
        ```
        </TabItem>
        <TabItem value="ubuntu-24" label="Ubuntu 24.04">
        ```bash
-       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_ubuntu24_2026.4.1.22982.07f9c262b05_x86_64.tgz --output openvino_2026.4.1.tgz
-       tar -xf openvino_2026.4.1.tgz
-       sudo mv openvino_toolkit_ubuntu24_2026.4.1.22982.07f9c262b05_x86_64 /opt/intel/openvino_2026.4.1
+       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_ubuntu24_2026.5.0.23836.73088206582_x86_64.tgz --output openvino_2026.5.0.tgz
+       tar -xf openvino_2026.5.0.tgz
+       sudo mv openvino_toolkit_ubuntu24_2026.5.0.23836.73088206582_x86_64 /opt/intel/openvino_2026.5.0
        ```
        </TabItem>
        <TabItem value="ubuntu-22" label="Ubuntu 22.04">
        ```bash
-       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_ubuntu22_2026.4.1.22982.07f9c262b05_x86_64.tgz --output openvino_2026.4.1.tgz
-       tar -xf openvino_2026.4.1.tgz
-       sudo mv openvino_toolkit_ubuntu22_2026.4.1.22982.07f9c262b05_x86_64 /opt/intel/openvino_2026.4.1
+       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_ubuntu22_2026.5.0.23836.73088206582_x86_64.tgz --output openvino_2026.5.0.tgz
+       tar -xf openvino_2026.5.0.tgz
+       sudo mv openvino_toolkit_ubuntu22_2026.5.0.23836.73088206582_x86_64 /opt/intel/openvino_2026.5.0
        ```
        </TabItem>
        <TabItem value="rhel-9" label="RHEL 9">
        ```bash
-       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_rhel9_2026.4.1.22982.07f9c262b05_x86_64.tgz --output openvino_2026.4.1.tgz
-       tar -xf openvino_2026.4.1.tgz
-       sudo mv openvino_toolkit_rhel9_2026.4.1.22982.07f9c262b05_x86_64 /opt/intel/openvino_2026.4.1
+       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_rhel9_2026.5.0.23836.73088206582_x86_64.tgz --output openvino_2026.5.0.tgz
+       tar -xf openvino_2026.5.0.tgz
+       sudo mv openvino_toolkit_rhel9_2026.5.0.23836.73088206582_x86_64 /opt/intel/openvino_2026.5.0
        ```
        </TabItem>
        <TabItem value="rhel-8" label="RHEL 8">
        ```bash
-       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_rhel8_2026.4.1.22982.07f9c262b05_x86_64.tgz --output openvino_2026.4.1.tgz
-       tar -xf openvino_2026.4.1.tgz
-       sudo mv openvino_toolkit_rhel8_2026.4.1.22982.07f9c262b05_x86_64 /opt/intel/openvino_2026.4.1
+       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_rhel8_2026.5.0.23836.73088206582_x86_64.tgz --output openvino_2026.5.0.tgz
+       tar -xf openvino_2026.5.0.tgz
+       sudo mv openvino_toolkit_rhel8_2026.5.0.23836.73088206582_x86_64 /opt/intel/openvino_2026.5.0
        ```
        </TabItem>
        <TabItem value="centos-8" label="CentOS 8">
        ```bash
-       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_centos8_2026.4.1.22982.07f9c262b05_x86_64.tgz --output openvino_2026.4.1.tgz
-       tar -xf openvino_2026.4.1.tgz
-       sudo mv openvino_toolkit_centos8_2026.4.1.22982.07f9c262b05_x86_64 /opt/intel/openvino_2026.4.1
+       curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_centos8_2026.5.0.23836.73088206582_x86_64.tgz --output openvino_2026.5.0.tgz
+       tar -xf openvino_2026.5.0.tgz
+       sudo mv openvino_toolkit_centos8_2026.5.0.23836.73088206582_x86_64 /opt/intel/openvino_2026.5.0
        ```
        </TabItem>
      </Tabs>
      </TabItem>
      <TabItem value="arm-64" label="ARM 64-bit">
      ```bash
-     curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/linux/openvino_toolkit_ubuntu22_2026.4.1.22982.07f9c262b05_arm64.tgz --output openvino_2026.4.1.tgz
-     tar -xf openvino_2026.4.1.tgz
-     sudo mv openvino_toolkit_ubuntu22_2026.4.1.22982.07f9c262b05_arm64 /opt/intel/openvino_2026.4.1
+     curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.5/linux/openvino_toolkit_ubuntu22_2026.5.0.23836.73088206582_arm64.tgz --output openvino_2026.5.0.tgz
+     tar -xf openvino_2026.5.0.tgz
+     sudo mv openvino_toolkit_ubuntu22_2026.5.0.23836.73088206582_arm64 /opt/intel/openvino_2026.5.0
      ```
      </TabItem>
    </Tabs>
 5. Install required system dependencies on Linux. To do this, OpenVINO provides a script in the extracted installation directory. Run the following command:
    
    ```bash
-   cd /opt/intel/openvino_2026.4.1
+   cd /opt/intel/openvino_2026.5.0
    sudo -E ./install_dependencies/install_openvino_dependencies.sh
    ```
 6. (Optional) Install *numpy* Python Library:
@@ -124,10 +124,10 @@ Before installing OpenVINO, see the
    >
    > This step is required only when you decide to use Python API.
    
-   You can use the `requirements.txt` file from the `/opt/intel/openvino_2026.4.1/python` folder:
+   You can use the `requirements.txt` file from the `/opt/intel/openvino_2026.5.0/python` folder:
    
    ```bash
-   cd /opt/intel/openvino_2026.4.1
+   cd /opt/intel/openvino_2026.5.0
    python3 -m pip install -r ./python/requirements.txt
    ```
 7. For simplicity, it is useful to create a symbolic link as below:
@@ -135,7 +135,7 @@ Before installing OpenVINO, see the
    ```bash
    cd /opt/intel
    
-   sudo ln -s openvino_2026.4.1 openvino_2026
+   sudo ln -s openvino_2026.5.0 openvino_2026
    ```
    
    > **Note:**

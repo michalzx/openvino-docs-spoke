@@ -99,7 +99,7 @@ By default, weights are compressed asymmetrically to "INT8\_ASYM" mode.
   ```
 
   For more details, refer to the article on how to
-  [infer LLMs using Optimum Intel](pathname:///openvino/docs/openvino-workflow-generative/inference-with-optimum-intel/).
+  [infer LLMs using Optimum Intel](../../../openvino-workflow-generative/inference-with-optimum-intel.md).
   </TabItem>
   <TabItem value="nncf" label="Compression with NNCF">
   Load a pre-trained Hugging Face model, using the Optimum Intel API,

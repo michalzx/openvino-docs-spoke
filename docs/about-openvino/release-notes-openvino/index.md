@@ -7,15 +7,274 @@ description: "See what has changed in OpenVINO with the latest release, as well 
 # OpenVINO Release Notes
 
 
-## 2026.4 - 16 September 2026
+## 2026.5 - 30 November 2026
 
 [System Requirements](system-requirements.md) | [Release policy](release-policy.md) | [Installation Guides](../../get-started/install-openvino/index.md)
-
-We are considering transitioning to C++20 as the default standard starting with the 27.0 release. We welcome feedback from our customers and community members on this proposed change. Please share your thoughts and comments on the [OpenVINO community forum](https://community.intel.com/t5/Intel-Distribution-of-OpenVINO/bd-p/distribution-openvino-toolkit).
 
 ### What's New
 
 #### More Gen AI coverage and frameworks integrations to minimize code changes
+
+- New models supported:
+  
+  - MiniCPM5-2B, MiniCPM-V-4.7-1B, LFM3-1.7B, LFM3-VL-2B, MiniCPM-OCR-1.0
+  - On CPUs and GPUs: Qwen-Image-2.1, BGE Reranker-V2-M3, BGE M3, Qwen3-VL-Embedding-8B, Qwen3-Omni, Ministral-3-3B-Reasoning-2512, Granite-4.0-H-Small, Fun-ASR-Nano, MiniCPM-V-4.7-35B-A3B, PP-OCR-v6
+  - Extended to NPUs: MiniCPM-V-4\_5, Gemma-4-26B-A4B, Qwen3-30B-A3B, Qwen3.5-9B
+- Additional CPU and GPU-enabled models available as early releases: Granite-4.0-1B, SenseVoiceSmall, Qwen3-TTS, LTX-2.3, MolmoWeb-4B, deepseek-coder-1.3b-instruct, ALLaM-7B-Instruct-preview, Qwen3-ForcedAligner-0.6B, Ternary-Bonsai-2-27B, tiny-aya-global
+- Preview: OpenVINO and OpenVINO GenAI extend GGUF support with a new GGUF frontend supporting architectures including Qwen3/3.5 and LFM2/3, enabling models only available in GGUF format such as Bonsai and Bonsai 2.
+
+#### Broader LLM model support and more model compression techniques
+
+- OpenVINO GenAI adds prefix caching to Multi-Token Prediction (MTP) speculative decoding and DFlash on CPUs and GPUs, reducing repeated prompt processing for faster multi-turn chat with Qwen3.5-3.8 and, through DFlash, Muse Glimmer 30B.
+- OpenVINO GenAI enables LoRA adapters for the Qwen-VL vision encoder, extending dynamic adapter support to vision-language models.
+- Preview: BF16 support on Intel® GPUs featuring Intel® Xe Matrix Extensions (XMX), giving BF16 models an alternative to FP16 on GPU that can offer better accuracy.
+- Preview: The Neural Network Compression Framework (NNCF) adds 3-bit (U3) weight compression support with Quantization Aware Distillation (QAD) to help preserve accuracy during compression in PyTorch, alongside new 3-bit model inference support on CPU and GPU, for Qwen, Gemma, and LLaMA model architectures.
+
+#### More portability and performance to run AI at the edge, in the cloud or locally
+
+- OpenVINO GenAI enables audio input for Gemma 4, allowing applications to hear and understand speech locally without cloud dependencies.
+- Multi-Token Prediction (MTP), DFlash, and DSpark speculative decoding with prefix caching, and audio input come to OpenVINO Model Server, bringing the latest OpenVINO GenAI capabilities to serving deployments.
+- OpenVINO Model Server now accepts video input for VLM endpoints, enabling video and audio through a standard API.
+- Preview: OpenVINO™ GenAI introduces the genai-cli tool as a native model export path, giving developers a more unified workflow for preparing and running GenAI models with OpenVINO.
+
+### OpenVINO™ Runtime
+
+#### Common
+
+- Introduced the Common Blob Format as a unified foundation for model blobs, now integrated with the CPU, HETERO, and Template plugins, with additional plugin support planned for upcoming releases.
+- Improved model loading performance on Linux for GPU through weights prefetching, significantly reducing import time for cached models on a cold file cache, including large language models in INT4 and FP16 precision on both integrated and discrete GPUs, with no performance impact on a warm cache. Model compilation from IR without a cache has also been accelerated on a cold file cache for larger models. First-inference latency measured outside of the model compilation stage remains unchanged.
+- Support for Hugging Face Transformers v5.10, ensuring compatibility with the latest model architecture on Hugging Face.
+
+#### CPU Device Plugin
+
+- Added INT3 weight compression support across both Intel® Xeon® and Intel® Core™ Ultra processors.
+- Enabled Rotary Position Embedding (RoPE) support for the FLUX model family.
+- Fixed a CPU core affinity issue affecting concurrent inference workloads.
+- Upgraded oneTBB to v2021.13.4 on ARM-based macOS and ARM Linux platforms.
+
+#### GPU Device Plugin
+
+- Improved model loading and compilation times for GPU.
+- Added support for 3-bit (U3) weight compression.
+- Introduced an initial implementation of the Level Zero (L0) backend for GPU, governed by a compile-time parameter.
+- Optimized memory usage for LLMs, particularly for workloads with large input contexts.
+- Optimized memory usage for the Qwen2.5-VL model.
+- Improved inference performance for the RF-DETR model.
+- Improved inference performance for the Qwen3-TTS model.
+- Optimized the Paged Attention kernel for speculative decoding scenarios, including MTP, DFlash, and EAGLE3, delivering significant throughput improvements for large context workloads.
+- Extended Mixture of Experts (MoE) offloading support to discrete GPUs, significantly reducing memory consumption with a corresponding reduction in tokens-per-second throughput.
+
+#### NPU Device Plugin
+
+- Enabled Fused HostFlashAttention (HFA) as the default prefill attention mechanism for LLMs with prompt lengths of 4K tokens and beyond on Intel® Core™ Ultra Series 3 processors. HFA reduces the number of attention subgraphs and enables additional optimizations such as attention mask skipping and GQA, delivering significant improvements to Time to First Token (TTFT) compared to Pyramid attention, allowing for running longer context lengths.
+- Kokoro model:
+  
+  - Improved NPU execution for the Kokoro model by removing a CPU subgraph pinning workaround following a compiler bug fix.
+  - Added CACHE\_DIR support for the Kokoro model on NPU, allowing applications to set the CACHE\_DIR property consistently across GenAI pipelines for significantly faster subsequent pipeline instantiation.
+
+#### OpenVINO Python API
+
+- Added support for Python 3.15.
+- Dropped support for Python 3.10, which has reached end of life. OpenVINO packages are no longer published for this Python version.
+- Fixed openvino.helpers.pack\_data and unpack\_data to match the core in-byte bit order for sub-byte element types; u1 stays MSB-first, u3/u6 unchanged. Packed data now matches Tensor.data/Constant.data. Note: output for these types differs from earlier releases - remove any manual nibble-swapping workarounds.
+
+#### OpenVINO Node.js API
+
+- Improved reliability of Node.js inference pipelines by refactoring inference threading, and resolved PerfMetrics issues on macOS.
+- Added the GenAI EmbeddingPipeline to the Node.js API, enabling text embedding generation directly from JavaScript applications.
+
+#### GGUF Format Support
+
+- Introduced a new GGUF frontend as a preview feature, enabling direct loading of GGUF text models into the OpenVINO GenAI LLMPipeline without requiring an Optimum export. The frontend can be enabled via the GGUF\_READER="FRONTEND" option in GenAI. Split GGUF files are also supported.
+- Added efficient GPU support for the PQ2\_0 quantization format, enabling inference for ternary models such as Ternary-Bonsai-2-27B. For other models, Q4\_0 is recommended.
+
+#### PyTorch Framework Support
+
+- Improved torch.export conversion performance.
+- Enabled conversion of models that use torch.vmap, such as those that build attention masks, through torch.export.
+- Enabled conversion of models whose forward() method returns a custom @dataclass object, rather than tensors, tuples, lists, and dicts. Combined with torch.vmap support, this enables conversion of models such as Qwen3Guard-Stream.
+- Resolved a shape inference issue blocking SAM3 decoder conversion, corrected instance normalization statistics selection and truncating division, and improved handling of in-place mutations through aliases.
+
+#### ONNX Framework Support
+
+- Extended STFT support to dynamic signal shapes and runtime frame parameters, including complex-input and full-spectrum cases.
+- Enabled layout=1 support for RNN, GRU, and LSTM operations to correctly handle batch-first recurrent models.
+- Resolved accuracy issues including corrected PRelu broadcasting, Softmax semantics for opsets 11 and 12, and reduction-axis handling for ReduceL1, ReduceLogSum, and ReduceLogSumExp.
+
+#### TensorFlow Lite Framework Support
+
+- Fixed conversion of 4D NHWC RESIZE\_BILINEAR models to use a layout supported by the interpolation kernel.
+
+#### Paddle Framework Support
+
+- reduce\_sum now supports boolean inputs and honors the output dtype; argmax and argmin correctly handle keepdims.
+- Fixed scatter(overwrite=false) to preserve rows not referenced by the indices.
+
+### OpenVINO Model Server
+
+- Performance:
+  
+  - Enabled full Multi-Token Prediction (MTP) support for LLM inference, including prefix caching and concurrent inference, delivering significantly improved text generation throughput for models such as Qwen3-8B and Qwen3.5. Prefix caching ensures efficient agentic workloads.
+  - Enabled DFlash and DSpark speculative decoding algorithms with full support for prefix caching and concurrent inference, delivering significantly improved performance for models such as MiniCPM, Gemma-4, and Muse-Glimmer in agentic scenarios.
+  - Enabled continuous batching support for the Qwen3-ASR audio transcription model, improving deployment throughput for audio transcription workloads.
+- Added or improved models:
+  
+  - LFM3
+  - Minicpm4.5/4.7,5,OCR
+  - Gemma4
+  - Qwen3-TTS (CustomVoice and VoiceDesign)
+  - Qwen3-ASR
+  - Qwen3-OMNI
+  - Mistral-3
+  - Qwen-Image-2.1
+- Monitoring:
+  
+  - Introduced a custom metrics extension mechanism, enabling metric creation within custom MediaPipe calculators.
+  - Introduced an initial set of LLM and VLM inference metrics, reporting time-per-output-token (TPOT), time-to-first-token (TTFT), input and output token counts, scheduled request, and KV cache utilization.
+  - Enabled reporting of cached token counts in the usage field of the final response.
+  - Added a lightweight benchmarking application covering all supported endpoints.
+- Deployment:
+  
+  - Introduced modular deployment with optional Python and OpenCV integration, reducing installation package size for common use cases. Improved chat template rendering is also available in Python-free deployment configurations.
+  - Simplified server startup by removing the requirement to run setupvars prior to launching.
+  - Added Ubuntu 26 package and Docker image support.
+- Usability:
+  
+  - Enabled video input support for VLM models, allowing chat/completions and responses endpoints to accept MP4-encoded video content.
+  - Enabled audio input support for VLM models, allowing chat/completions and responses endpoints to accept audio in WAV and MP3 formats.
+  - Added model metadata reporting to the /v1/models endpoint, including maximum context length information.
+- MediaPipe integration:
+  
+  - Refactored and simplified MediaPipe integration, removing Tensorflow-dependent calculators and extending the standalone OpenVINO MediaPipe integration with GStreamer source and sink calculators for efficient video analysis.
+
+### Neural Network Compression Framework
+
+- Introduced the nncf.Scope class, which generalizes nncf.IgnoredScope for selecting nodes by names, patterns, types, and subgraphs; nncf.IgnoredScope is kept as an alias.
+- Introduced nncf.ScopedConfig and the scoped\_configs parameter of nncf.compress\_weights() to assign a compression mode and group size to the nodes selected by a nncf.Scope. This mechanism allows compressing models more accurately. See [example](https://github.com/openvinotoolkit/nncf/tree/develop/examples/llm_compression/openvino/tiny_llama_scoped_config).
+- Extended INT8 weight compression by the group-wise approach for OpenVINO models.
+- Added support for accurate compression of model weights to 3-bit with Quantization Aware Distillation (QAD) with absorbable LoRA mechanism in PyTorch. Supported model architectures are Qwen, Gemma, and LLaMA. See [example](https://github.com/openvinotoolkit/nncf/tree/develop/examples/llm_compression/torch/distillation_qad_with_lora_2_3_bit).
+- Introduced the following changes for PyTorch backend:
+  
+  - Added the INT2\_SYM and INT3\_SYM modes to LoRA-QAD.
+  - Added the GroupedMatMul operation support for data-free weight compression.
+  - Layers with a dimension smaller than lora\_rank are now compressed with the backup mode instead of the LoRA low-rank scope in QAD.
+  - Added a register\_parametrization-based representation of the compressed model on strip and enabled the export of image-text-to-text models after 2-3 bit QAD.
+  - Migrated the TorchFX model extraction to the FXModelExtractionCommand instead of PyTorch commands.
+- Updated torch to 2.14.0.
+- Updated onnx to 1.23.0.
+- Removed the deprecated nncf.common.utils.logger module.
+- Dropped support for Python 3.10; the minimum supported version is now Python 3.11.
+
+### OpenVINO GenAI
+
+- Introduced preview support for genai-cli export tool to convert Hugging Face models to OpenVINO IR with the same options as optimum-cli export.
+- Introduced Image2VideoPipeline for image-conditioned video generation with LTX-Video.
+- Extended `Text2VideoPipeline` to support LTX-2 and LTX-2.3, both for text-to-video generation with audio.
+- Added image generation support for Qwen-Image 2.1, including multiple input images.
+- Added Qwen3-TTS support (Base, CustomVoice and VoiceDesign variants) to Text2SpeechPipeline.
+- Added FunAudioLLM/SenseVoiceSmall support with batched inference to ASRPipeline; a new generic metadata field in ASR results exposes model-specific information such as recognized emotions and audio events.
+- Added PagedAttention backend support for Qwen3-ASR in ASRPipeline and ContinuousBatchingPipeline.
+- Introduced the generic ASRForcedAligner API for word-level timestamps, backed by the Qwen3 Forced Aligner model.
+- Extended VLMPipeline to support MiniCPM-V-4.7, MiniCPM-V-4.6, MiniCPM-OCR-1.0, LFM3-VL, Ministral-3-3B-Reasoning-2512.
+- Added audio input for Gemma 4.
+- Added video input for MiniCPM-V-4.5.
+- Added LoRA adapters for the Qwen-VL vision encoder.
+- Optimized GPU LoRA adapter switching through caching of prepared adapter tensors.
+- Improved sampled speculative decoding accuracy for FastDraft, EAGLE3, and MTP, ensuring generated tokens correctly follow the main model distribution.
+- DFlash and DSpark speculative decoding now run through continuous batching on PagedAttention, serving concurrent requests with prefix caching; added support for DFlash draft models produced with DeepSpec.
+- Enabled prefix caching for hybrid models in continuous batching and speculative decoding.
+- GGUF models are now converted by the OpenVINO GGUF frontend.
+
+### OpenVINO Physical AI
+
+- Improved hardware setup troubleshooting with the introduction of the physicalai doctor command, which automatically detects USB topology issues with cameras and serial devices.
+- Enabled VLA-JEPA and flow-matching policy exports to run on OpenVINO using new preprocessors, removing the dependency on the training stack or PyTorch.
+- Improved InferenceModel loading strictness to only load artifacts declared by the manifest, preventing files from being loaded outside the export directory.
+- Improved robot run reliability through async execution warnings when the queue runs dry due to insufficient compute, more transparent RTC failure reporting, and time-based stall checks for the ReBot B601 gripper.
+- Reduced network exposure by preventing non-owner robot sessions from opening TCP listeners.
+
+### Other Changes and Known Issues
+
+- The latest optimum-intel release at the time of OpenVINO 2026.5 is v2.2.0, which supports OpenVINO 2026.0 and later. It is available on [PyPI](https://pypi.org/project/optimum-intel/).
+
+#### Jupyter Notebooks
+
+- New models and notebooks:
+  
+  - [Qwen-Image 2.1 Image Generation and Editing](https://openvinotoolkit.github.io/openvino_notebooks/?search=Qwen-Image+2.1) (experimental)
+  - [MiniCPM5-2B](https://openvinotoolkit.github.io/openvino_notebooks/?search=MiniCPM5-2B)
+  - [MiniCPM-V 4.7: 1B and 35B-A3B](https://openvinotoolkit.github.io/openvino_notebooks/?search=MiniCPM-V+4.7) (experimental)
+  - [MiniCPM-OCR 1.0 and Jev OCR Verification](https://openvinotoolkit.github.io/openvino_notebooks/?search=MiniCPM-OCR) (experimental)
+  - [LFM3-1.7B, LFM3-VL and LFM3-Omni](https://openvinotoolkit.github.io/openvino_notebooks/?search=LFM3) (experimental)
+  - [Laya Decision Models](https://openvinotoolkit.github.io/openvino_notebooks/?search=Laya)
+  - [pyannote Speaker Diarization and Speaker Embedding](https://openvinotoolkit.github.io/openvino_notebooks/?search=pyannote)
+  - [V-JEPA 2.1 Video Understanding](https://openvinotoolkit.github.io/openvino_notebooks/?search=V-JEPA+2.1)
+  - [VLA-JEPA Robot Manipulation](https://openvinotoolkit.github.io/openvino_notebooks/?search=VLA-JEPA)
+  - [SAM 3D Body Human Mesh Recovery](https://openvinotoolkit.github.io/openvino_notebooks/?search=SAM+3D+Body)
+  - [GDRNPP 6D Object Pose Estimation](https://openvinotoolkit.github.io/openvino_notebooks/?search=GDRNPP)
+  - [SenseVoice Small Speech Recognition and Understanding](https://openvinotoolkit.github.io/openvino_notebooks/?search=SenseVoice)
+  - [Granite 4.0-1B Text Generation](https://openvinotoolkit.github.io/openvino_notebooks/?search=Granite+4.0) (experimental)
+  - [Qwen3Guard-Stream-0.6B Streaming Content Moderation](https://openvinotoolkit.github.io/openvino_notebooks/?search=Qwen3Guard) (experimental)
+  - [LTX-2.3 Synchronized Audio-Video Generation](https://openvinotoolkit.github.io/openvino_notebooks/?search=LTX-2.3)
+- Updated notebooks:
+  
+  - [Gemma 4](https://openvinotoolkit.github.io/openvino_notebooks/?search=Gemma+4): added a DFlash speculative decoding example for Gemma 4 26B-A4B.
+  - [Z-Image-Turbo](https://openvinotoolkit.github.io/openvino_notebooks/?search=Z-Image-Turbo): migrated image generation to the OpenVINO GenAI pipeline.
+  - [PaddleOCR Webcam](https://openvinotoolkit.github.io/openvino_notebooks/?search=paddle-ocr-webcam): upgraded to PP-OCRv6 with tiny, small and medium model tiers and static input shapes for GPU/NPU inference.
+- Other updates:
+  
+  - Notebook dependencies are installed in dedicated per-notebook virtual environments.
+  - Python 3.10 support has been discontinued; the documented Python version range is now 3.11-3.13.
+- Discontinued notebooks:
+  
+  - CatVTON Virtual Try-On: removed because the upstream source repository is no longer available.
+
+#### Known Issues
+
+**Component: GPU plugin**  
+ID: 198319  
+Description:  
+If an LLM IR has ACTIVATIONS\_SCALE\_FACTOR=8, activation scaling is ignored. To make the activation scaling effective, a value other than 8 needs to be set.
+
+**Component: GPU Plugin**  
+ID: 194267  
+Description:  
+Issue when OpenVINO is used with the Level Zero GPU runtime. The application may crash during GPU plugin device discovery if the Level Zero tracing layer (ze\_tracing\_layer) installed on the system is not compatible with the Level Zero loader (ze\_loader.dll on Windows or libze\_loader.so on Linux) shipped in the OpenVINO bin directory. As a workaround, remove ze\_loader library from the OpenVINO bin directory so that the Level Zero loader installed on the system is used.  
+OpenVINO Level Zero loader build location - Windows: bin\\intel64\\Release\\ze\_loader.dll or bin\\intel64\\Debug\\ze\_loader.dll; Linux: bin/intel64/Release/libze\_loader.so or bin/intel64/Debug/libze\_loader.so.
+
+**Component: GPU Plugin**  
+ID: 199919  
+Description:  
+The yolo26s-obb model in INT8 may fail on GPU on Intel® Core™ Ultra Processors (Series 3, Series 2), and Intel® Arc™ A-Series Graphics on Ubuntu 24 and Ubuntu 26 when using OpenVINO 2026.5.
+
+**Component: NPU Plugin**  
+ID: 197788  
+Description:  
+The llama-3.2-3b-instruct model in INT4 weights performs slower on NPU device on Intel® Core™ Ultra Processors (Series 1, Series 2) using OpenVINO 2026.5, compared to the previous OpenVINO release. Suggested workaround is to use OpenVINO 2026.4.1 for this model and platforms.
+
+**Component: NPU NN Compiler**  
+ID: 200264  
+Description:  
+The minicpm-ocr-1.0 model isn't able to get compiled on NPU on Intel® Core™ Ultra Processors (Series 1, Series 2). For this model the supported devices are Intel® Core™ Ultra Processors (Series 3) and more recent ones.
+
+**Component: NPU Plugin**  
+ID: 200255  
+Description:  
+The minicpm5-2b model returns inaccurate results on Intel® NPU in INT4 channel-wise quantization. The recommended quantization for this model is INT4 group-wise with group size 128, symmetrical one.
+
+**Component: NPU Plugin**  
+ID: 199558  
+Description:  
+The granite-4.0-1B model returns inaccurate results on Intel® NPU in INT4 channel-wise quantization. The recommended quantization for this model is INT4 group-wise with group size 128, symmetrical one.
+
+### Previous 2026 releases
+
+<details>
+<summary>2026.4 - 16 September 2026</summary>
+
+**What's New**
+
+*More Gen AI coverage and frameworks integrations to minimize code changes*
 
 - New models supported:
   
@@ -24,7 +283,7 @@ We are considering transitioning to C++20 as the default standard starting with 
   - On NPUs: FLUX.2-Klein 4B and Kokoro-82M
 - Additional CPU and GPU-enabled models available as early releases: Qwen-Image, Z-Image-Turbo, Granite 4.0 H Tiny, Fun-ASR-Nano, LFM2.5-8B-A1B, MiniCPM5-2B, RF-DETR, BGE Reranker-V2-M3, and BGE M3
 
-#### Broader LLM model support and more model compression techniques
+*Broader LLM model support and more model compression techniques*
 
 - OpenVINO™ GenAI adds Multi-Token Prediction (MTP) speculative decoding for Gemma 4, Qwen3.5, and Qwen3.6 on CPUs and GPUs, enabling higher throughput and lower latency without sacrificing accuracy.
 - Preview: OpenVINO™ GenAI introduces DFlash acceleration for Qwen models on GPUs, and visual-token support to reduce latency and speed up GenAI pipelines on Intel® Core™ Ultra Series 3 processors.
@@ -32,26 +291,26 @@ We are considering transitioning to C++20 as the default standard starting with 
 - Xe3 integrated graphics optimizations in OpenVINO™ GenAI improve AI inference performance for Gemma 4 models processing long-context inputs on Intel® Core™ Ultra Series 3 processors.
 - OpenVINO extends Instrumentation and Tracing Technology (ITT) profiling support to the NPU, enabling developers to use Intel® VTune™ Profiler to analyze CPU, GPU, and NPU execution through one consistent toolchain.
 
-#### More portability and performance to run AI at the edge, in the cloud or locally
+*More portability and performance to run AI at the edge, in the cloud or locally*
 
 - OpenVINO™ GenAI introduces support for `ASRPipeline` in Node.js, enabling JavaScript developers to run automatic speech recognition (such as Whisper and Qwen3-ASR) with streaming and performance metrics using a pipeline API similar to C++ and Python.
 - Preview: Bounded dynamic-shape support on NPUs now extends to vision workloads such as image super-resolution. This capability has been validated with the ESPCN model.
 - Preview: OpenVINO™ Model Server now includes preview support for idle model management, which unloads models when they are not in use to reduce memory usage.
 - OpenVINO™ Model Server adds support for new agentic models such as Muse Glimmer 30B and Qwen3.8 27B.
 
-### OpenVINO™ Runtime
+**OpenVINO™ Runtime**
 
-#### Common
+*Common*
 
 - Refreshed the "Building OpenVINO Static Libraries" developer guide with up-to-date instructions.
 - Hardened the `Constant` node against malformed and incomplete IR models; loading a corrupted .xml IR model now produces a predictable error rather than a crash.
 - OpenVINO™ now supports builds based on RHEL 9.
 
-#### CPU Device Plugin
+*CPU Device Plugin*
 
 - Upgraded oneDNN to v3.13.
 
-#### GPU Device Plugin
+*GPU Device Plugin*
 
 - Improved Time to First Token (TTFT) and Time Per Output Token (TPOT) for all Gemma 4 models.
 - Implemented model caching for linear attention models, including Qwen3.5 models, improving model loading performance.
@@ -59,7 +318,7 @@ We are considering transitioning to C++20 as the default standard starting with 
 - Added support for file path remote tensors.
 - Updated OpenCL version to v2026.05.29.
 
-#### NPU Device Plugin
+*NPU Device Plugin*
 
 - Added support for additional MoE models, including Qwen3-30B-A3B and Gemma4-26B-A4B, across 1K-32K prompt lengths.
 - Improved TTFT for Gemma4-E2B/E4B in long-context scenarios.
@@ -69,40 +328,40 @@ We are considering transitioning to C++20 as the default standard starting with 
 - Introduced support for Ubuntu 26.04 LTS on NPUs.
 - Added preview (experimental) support for dynamic shape models on NPU. Currently, support is limited to vision models and has been validated on super resolution models (e.g., ESPCN). Only bounded dynamic shapes are supported at this time. Full dynamic shape support, including unbounded shapes and broader model coverage, is planned for future releases.
 
-#### OpenVINO Python API
+*OpenVINO Python API*
 
 - Fixed a deadlock risk in `AsyncInferQueue` where Python applications using callbacks could hang during cleanup or shutdown.
 - Improved the reliability of `AsyncInferQueue` by resolving rare exception handling issues during object cleanup that could lead to unexpected application termination.
 - Reduced Python API overhead by optimizing the `OVDict` container used to return inference results, lowering memory consumption in high-throughput workloads.
 - Improved const-correctness in the Python graph API by preventing unintended modification of runtime metadata through read-only `ConstOutput` objects; a deprecation warning is now issued when relying on this behavior.
 
-#### OpenVINO C API
+*OpenVINO C API*
 
 - Introduced non-variadic property setter functions to the C API, including `ov_core_set_properties()` and `ov_core_compile_model_props()`, which accept a plain array of `ov_property_t` key-value pairs instead of variadic arguments (`...`), simplifying OpenVINO bindings for non C/C++ languages.
 - Fixed an import issue in the C API where importing blobs larger than 2 GB failed; large compiled models can now be successfully imported on all supported platforms, including Windows.
 
-#### OpenVINO Node.js API
+*OpenVINO Node.js API*
 
 - Added runtime version query support to the JavaScript API to verify which OpenVINO build is in use. This enables Node.js applications to retrieve the version of the actual OpenVINO core binary that is loaded and executing, which may differ from the version declared in npm's `package.json`.
 
-#### PyTorch Framework Support
+*PyTorch Framework Support*
 
 - Added support for `aten::_transformer_encoder_layer_fwd`, `aten::det`/`aten::linalg_det`, `aten::svd`, rank>2 `aten::linalg_norm`, `aten::bincount`, and `aten::rrelu`/`aten::rrelu_`, enabling direct conversion of models such as SAM-6D Pose Estimation.
 - Resolved an issue where `aten::max_pool2d` with a dynamic kernel size was rejected at conversion; it is now resolved once shapes become static, or lowered to an equivalent reduction otherwise.
 - Fixed an incorrect scalar shape in the `aten::unfold` translator that could cause reshape failures on some devices.
 
-#### ONNX Framework Support
+*ONNX Framework Support*
 
 - Updated the bundled ONNX version from 1.18.0 to 1.22.0.
 - Added support for the `FLOAT4E2M1` and `FLOAT8E8M0` data types (including in `Cast`, `QuantizeLinear`, and `DequantizeLinear`), for training-mode `BatchNormalization`, and for the `Swish` and `LpPool` operations.
 - Added support for the `com.microsoft.GatherBlockQuantized` contrib operation and extended `com.microsoft.GroupQueryAttention` with sliding-window attention and the smooth-softmax/head-sink variant, fixing incorrect results for local-attention models such as Mistral, Phi-3, and Gemma; `com.microsoft.SkipLayerNormalization` now also exposes its optional `input_skip_bias_sum` output.
 - Fixed `AveragePool` `ceil_mode` handling to match the original framework, a division-by-zero failure in `Split`, and incorrect weight-sharing metadata (weightless-cache offset, `MatMulNBits` zero-point naming) for externally stored weights.
 
-#### Paddle Framework Support
+*Paddle Framework Support*
 
 - Fixed a compilation crash caused by a dynamic-rank Broadcast output in the `expand_v2` translator, affecting models such as PaddleDetection Faster-RCNN.
 
-### OpenVINO Model Server
+**OpenVINO Model Server**
 
 - New models:
   
@@ -129,19 +388,19 @@ We are considering transitioning to C++20 as the default standard starting with 
   - Refactored tool parsers and reasoning parsers with streaming oriented processing with extra flexibility.
   - Enhanced debug information in logs related to execution performance in VLM models.
 
-### Neural Network Compression Framework
+**Neural Network Compression Framework**
 
 - Added support for the GroupedMatMul operation in AWQ and Scale Estimation data-aware compression methods for the OpenVINO backend.
 - Extended the RoPE ignored pattern to recognize the `matmul -> transpose -> cos/sin` structure for more accurate 4-bit compression for models like GPT-OSS.
 - PyTorch 2.13 is now supported.
 
-### OpenVINO Tokenizers
+**OpenVINO Tokenizers**
 
 - Added tokenizer support for Academic-ds-9B, Muse-Glimmer-30B, and MolmoAct2 models.
 - Improved processing speed for `BPE`, `Unigram`, and `RegexSplit` nodes.
 - Aligned default truncation behavior with Hugging Face tokenizers.
 
-### OpenVINO GenAI
+**OpenVINO GenAI**
 
 - Added image generation support for Qwen-Image and Z-Image Turbo models.
 - Extended `VLMPipeline` to support DeepSeek-OCR-2, Meta Muse Glimmer, Qwen3.8, and video input for the Gemma 4 model family.
@@ -156,13 +415,13 @@ We are considering transitioning to C++20 as the default standard starting with 
 - Extended the Qwen3-Omni `Talker` public API with speech configuration accessors, a property-based `generate()` overload, and a `ModelsMap` constructor for blob deployment and per-submodel device placement.
 - The GenAI Node.js API has been expanded to include `ASRPipeline`, enabling a variety of models to be utilized for speech recognition tasks.
 
-### Physical AI
+**Physical AI**
 
 Physical AI Runtime v0.2.0 introduces a single runtime for both policy inference and teleoperation, lets applications share a robot across processes and machines, and adds plugins for more robot hardware.
 
 It also adds runtime support for compatible RLDX-1, MolmoAct2, and XR0 exports, and lets applications start a new policy run without reconnecting hardware.
 
-#### One runtime for policy inference and teleoperation
+*One runtime for policy inference and teleoperation*
 
 The new `RobotRuntime` can run a learned policy or have a follower robot mirror a leader robot. You choose the action source, `PolicySource` or `TeleopSource`, and the runtime manages robot and camera connections, loop timing, and callbacks.
 
@@ -177,7 +436,7 @@ The shared `Config` API saves and loads settings for robots, cameras, policies, 
 
 See [Run a policy on a robot](https://github.com/openvinotoolkit/physicalai/blob/v0.2.0/docs/how-to/runtime/run-policy-on-robot.md) and [Write a runtime configuration](https://github.com/openvinotoolkit/physicalai/blob/v0.2.0/docs/how-to/config/write-runtime-config.md).
 
-#### Share hardware across processes and machines
+*Share hardware across processes and machines*
 
 `SharedRobot` lets applications read robot state and send commands from another process, or from another computer on the local network. One process owns the hardware connection, and other applications connect to it through [Zenoh](https://zenoh.io/).
 
@@ -193,7 +452,7 @@ Camera support also expands:
 - RealSense GMSL cameras now work through the existing RealSense camera API. An SDK update fixes the discovery timeouts that previously prevented their use.
 - USB camera discovery handles duplicate serial identifiers more reliably, so an ambiguous identifier no longer selects the wrong camera.
 
-#### New model support
+*New model support*
 
 Runtime adds processing components for three more model families:
 
@@ -211,7 +470,7 @@ It also fixes SmolVLA camera ordering and its handling of missing cameras, corre
 
 See [Load an exported policy](https://github.com/openvinotoolkit/physicalai/blob/v0.2.0/docs/how-to/inference/load-exported-policy.md).
 
-#### Robot plugins
+*Robot plugins*
 
 Robot plugins add hardware support without changing Runtime or Studio code. First-party plugins and the plugin development package now live in the Runtime repository, and each plugin is installed and versioned separately.
 
@@ -224,22 +483,22 @@ Available plugins:
 
 To add your own robot, start with the [plugin quick start](https://github.com/openvinotoolkit/physicalai/blob/v0.2.0/packages/physicalai-studio-plugin/README.md#quick-start). It shows how to package a robot driver, define its configuration fields, and register it in Studio's hardware catalog. The [Studio plugin guide](https://github.com/open-edge-platform/physical-ai-studio/blob/1d5817f7e97aff78e3edeba7b31886df86f39386/application/docs/robot-plugins.md) covers installing a plugin in Studio and submitting it to Studio's curated list.
 
-#### Reliability improvements
+*Reliability improvements*
 
 - WidowX now reports the same joint-position fields that Studio records, fixing inference failures caused by an unexpected number of state values.
 - Updated OpenVINO dependencies fix model compatibility issues and a slowdown in pi05 inference.
 
 The repository also includes [agent skills](https://github.com/openvinotoolkit/physicalai/tree/v0.2.0/skills) that help coding assistants work with policy loading, runtime configuration, model processing, and hardware integrations.
 
-#### Upgrading from 0.1.x
+*Upgrading from 0.1.x*
 
 `PolicyRuntime` and `InferenceModel.load()` have been removed. See [Upgrade from 0.1.x](https://docs.openvino.ai/2026/physical-ai/how-to/runtime/upgrade-from-0-1-x.html) for the replacements and migration steps.
 
-### Other Changes and Known Issues
+**Other Changes and Known Issues**
 
 - Released optimum-intel v2.1.0, compatible with OpenVINO 2026.4, available on [PyPI](https://pypi.org/project/optimum-intel/).
 
-#### Jupyter Notebooks
+*Jupyter Notebooks*
 
 - New models and notebooks:
   
@@ -262,7 +521,7 @@ The repository also includes [agent skills](https://github.com/openvinotoolkit/p
   - [Subtitle Generation with Whisper](https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.4/notebooks/whisper-subtitles-generation)
   - [ASR with Distil-Whisper](https://github.com/openvinotoolkit/openvino_notebooks/tree/2026.4/notebooks/distil-whisper-asr)
 
-#### Known Issues
+*Known Issues*
 
 **Component: GPU Plugin**  
 ID: CVS-194267  
@@ -279,7 +538,7 @@ ID: CVS-193299
 Description:  
 After upgrading to oneDNN v3.13, a slight performance regression may be observed on Intel® Xeon® platforms for some convolution-intensive models.
 
-### Previous 2026 releases
+</details>
 
 <details>
 <summary>2026.3 - 4 August 2026</summary>
@@ -1108,20 +1367,24 @@ Using deprecated features and components is not advised. They are available to e
 - CPU plugin now requires support for the AVX2 instruction set as a minimum system requirement. The SSE instruction set will no longer be supported.
 - Dropped support for the TensorFlow Serving (TFS) API in OpenVINO Model Server 2026.3. KServe API is recommended for classic model deployments.
 - Support for Stateful Models was removed in OpenVINO Model Server 2026.3. These capabilities were originally introduced for Kaldi audio models which are no longer applicable. Current audio model support relies on the OpenAI API and pipelines implemented with the OpenVINO™ GenAI library.
-- Support for Python 3.10 will be discontinued in OpenVINO 2026.5, due to its end-of-life (EOL) status.
+- Dropped support for Python 3.10 since OpenVINO 2026.5, OpenVINO.GenAI 2026.5, and NNCF v3.5.0, due to its end-of-life (EOL) status. OpenVINO will no longer publish packages dedicated to this version of Python.
+- OpenVINO™ migrated builds based on RHEL 8 to RHEL 9.
 
 #### Deprecated and to be removed in the future
 
+- The default GPU backend will switch to Level Zero (L0) for Intel® Core™ Ultra Series 3 processors and newer platforms in OpenVINO 2027.0.
 - auto shape and auto batch size (reshaping a model in runtime) will be removed in the future. OpenVINO™’s dynamic shape models are recommended instead.
 - Starting with 2026.0 release major internal refactoring of the graph iteration mechanism has been implemented for improved performance and maintainability. The legacy path can be enabled by setting the `ONNX_ITERATOR=0` environment variable. This legacy path is deprecated and will be removed in future releases.
 - Modifying runtime information (`RTMap`) through read-only `ConstOutput` objects in the Python API is deprecated and will be removed in a 2027.0 release. Users should use non-const outputs when updating runtime metadata; attempts to modify `RTMap` through `ConstOutput` now emit a deprecation warning to ease migration.
+- Setting `precise_0` in a node's `rt_info` is deprecated and will be removed in OpenVINO 2027.0. This setting relies on the deprecated internal C++ API attribute `DisableFP16Compression`.
+- Support for Ubuntu 22.04 LTS is planned for deprecation in an upcoming release following May 2027, aligning with the end of Canonical's standard support lifecycle. Users are encouraged to migrate to Ubuntu 24.04 LTS or later.
 - OpenVINO Model Server:
   
   - The dedicated OpenVINO operator for Kubernetes and OpenShift is now deprecated in favor of the recommended KServe operator. The OpenVINO operator will remain functional in upcoming OpenVINO™ Model Server releases but will no longer be actively developed. Since KServe provides broader capabilities, no loss of functionality is expected. On the contrary, more functionalities will be accessible and migration between other serving solutions and OpenVINO Model Server will be much easier.
-  - [Directed Acyclic Graph Scheduler](https://docs.openvino.ai/2025/model-server/ovms_docs_dag.html) will be deprecated in favor of pipelines managed by MediaPipe scheduler and will be removed in 2026.3. That approach gives more flexibility, includes wider range of calculators and has support for using processing accelerators.
 - OpenVINO™ GenAI:
   
   - `start_chat()` / `finish_chat()` APIs are deprecated and will be removed in a future major release. Pass a ChatHistory object directly to `generate()` instead.
+  - `StaticWhisperPipeline` (`STATIC_PIPELINE=True` on NPU) is deprecated. Use the default stateful Whisper pipeline instead.
 
 ### Legal Information
 

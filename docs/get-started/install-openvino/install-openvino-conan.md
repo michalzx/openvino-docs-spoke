@@ -24,6 +24,8 @@ This community-maintained distribution channel is provided to help users explore
 Please note that accuracy, performance, and behavior may differ from officially supported OpenVINO distributions, and are not guaranteed by the OpenVINO team in this channel. Due to the community-driven nature of this distribution channel, the OpenVINO team does not guarantee timely updates aligned with official releases, nor update availability for all OpenVINO versions.
 
 For production deployments and product integration, we recommend using officially supported distribution channels (for example, official S3 archives or PyPI packages), which provide validated builds and defined guarantees.
+
+Packages in this community channel may become available some time after the official OpenVINO release. If the latest OpenVINO version is not yet available, use an official distribution channel or the previous version.
 :::
 
 ## Installing OpenVINO Runtime with Conan Package Manager
@@ -37,7 +39,7 @@ For production deployments and product integration, we recommend using officiall
    
    ```bash
    [requires]
-   openvino/2026.3.0
+   openvino/2026.5.0
    [generators]
    CMakeDeps
    CMakeToolchain

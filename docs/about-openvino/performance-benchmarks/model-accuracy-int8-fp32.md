@@ -58,8 +58,8 @@ the table for more information.
       <td>Gemma3n-e4b-it</td>
       <td>Data Default WWB</td>
       <td>Similarity</td>
-      <td>%</td>
-      <td>%</td>
+      <td>97.9%</td>
+      <td>88.4%</td>
       <td>%</td>
       <td>%</td>
     </tr>
@@ -94,10 +94,10 @@ the table for more information.
       <td>Kokoro-82m</td>
       <td>Data Default WWB</td>
       <td>Similarity</td>
-      <td>%</td>
-      <td>%</td>
-      <td>%</td>
-      <td>%</td>
+      <td>71.3%</td>
+      <td>72.0%</td>
+      <td>94.6%</td>
+      <td>93.9%</td>
     </tr>
     <tr>
       <td>Llama-3.2-3b-instruct</td>

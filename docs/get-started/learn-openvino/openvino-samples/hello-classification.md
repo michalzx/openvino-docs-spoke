@@ -73,6 +73,9 @@ inference, and processes output data, logging each step in a standard output str
   # --------------------------- Step 3. Set up input --------------------------------------------------------------------
       # Read input image
       image = cv2.imread(image_path)
+      if image is None:
+          log.error(f'Failed to read the image: {image_path}')
+          return -1
       # Add N dimension
       input_tensor = np.expand_dims(image, 0)
 

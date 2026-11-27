@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 sidebar_label: "GET STARTED"
 description: "Learn how to install Intel® Distribution of OpenVINO™ toolkit on Windows, macOS, and Linux operating systems, using various installation methods."
 ---

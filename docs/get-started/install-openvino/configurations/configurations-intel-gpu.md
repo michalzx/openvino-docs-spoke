@@ -131,5 +131,5 @@ In WSL, the GPU device is accessed via the character device /dev/drx, while for 
 - [Install Intel® Distribution of OpenVINO™ toolkit from a Docker Image](../install-openvino-docker-linux.md)
 - [Docker CI framework for Intel® Distribution of OpenVINO™ toolkit](https://github.com/openvinotoolkit/docker_ci/blob/master/README.md)
 - [Get Started with DockerHub CI for Intel® Distribution of OpenVINO™ toolkit](https://github.com/openvinotoolkit/docker_ci/blob/master/get-started.md)
-- [Dockerfiles with Intel® Distribution of OpenVINO™ toolkit](https://github.com/openvinotoolkit/docker_ci/blob/master/dockerfiles/README.md)
+- [Dockerfile templates for Intel® Distribution of OpenVINO™ toolkit](https://github.com/openvinotoolkit/docker_ci/tree/master/templates)
 - [GPU Driver issue troubleshoot](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/docs/gpu_plugin_driver_troubleshooting.md)

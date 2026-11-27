@@ -101,7 +101,7 @@ installation.
 
   Build environment components:
 
-  - Python 3.10-3.14
+  - Python 3.11-3.15
   - [Intel® HD Graphics Driver](https://downloadcenter.intel.com/product/80939/Graphics-Drivers)
     required for inference on GPU
   - GNU Compiler Collection and CMake are needed for building from source:
@@ -123,7 +123,7 @@ installation.
 
   - [Microsoft Visual Studio 2019 or later](https://visualstudio.microsoft.com/downloads/)
   - [CMake](https://cmake.org/download/) 3.26 or higher
-  - [Python](https://www.python.org/downloads/) 3.10-3.14
+  - [Python](https://www.python.org/downloads/) 3.11-3.15
   - [Intel® HD Graphics Driver](https://downloadcenter.intel.com/product/80939/Graphics-Drivers)
     required for inference on GPU
   </TabItem>
@@ -134,7 +134,7 @@ installation.
 
   - [Xcode](https://developer.apple.com/xcode/) 10.3
   - [CMake](https://cmake.org/download/) 3.26 or higher
-  - [Python](https://www.python.org/downloads/) 3.10-3.14
+  - [Python](https://www.python.org/downloads/) 3.11-3.15
   </TabItem>
   <TabItem value="dl-framework-versions" label="DL framework versions:">
   - TensorFlow 1.15.5 - 2.17
@@ -164,7 +164,7 @@ to learn more about the release types.
   <Tabs>
     <TabItem value="linux" label="Linux">
     - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
-    - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
+    - [Python 3.11 - 3.15, 64-bit](https://www.python.org/downloads/)
     - GCC:
       
       <Tabs>
@@ -178,7 +178,7 @@ to learn more about the release types.
     </TabItem>
     <TabItem value="macos" label="macOS">
     - [CMake 3.26 or higher](https://cmake.org/download/) (choose "macOS 10.13 or later"). Add `/Applications/CMake.app/Contents/bin` to path (for default install).
-    - [Python 3.10 - 3.14](https://www.python.org/downloads/mac-osx/) (choose 3.10 - 3.14). Install and add to path.
+    - [Python 3.11 - 3.15](https://www.python.org/downloads/mac-osx/) (choose 3.11 - 3.15). Install and add to path.
     - Apple Xcode Command Line Tools. In the terminal, run `xcode-select --install` from any directory
     - (Optional) Apple Xcode IDE (not required for OpenVINO™, but useful for development)
     </TabItem>
@@ -186,7 +186,7 @@ to learn more about the release types.
     - [C++ libraries (included in Visual Studio redistributable)](https://aka.ms/vs/17/release/vc_redist.x64.exe) (a core dependency for OpenVINO Runtime)
     - [Microsoft Visual Studio 2019 or later](http://visualstudio.microsoft.com/downloads/) (for development and app compilation with OpenVINO)
     - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/) (optional, only required for building sample applications)
-    - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/windows/)
+    - [Python 3.11 - 3.15, 64-bit](https://www.python.org/downloads/windows/)
 
     > **Note:**
     >
@@ -208,7 +208,7 @@ to learn more about the release types.
     <TabItem value="linux" label="Linux">
     - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
     - GCC 11.3.0 (for Ubuntu 22.04), GCC 13.2.0 (for Ubuntu 24.04) or GCC 15.2.0 (for Ubuntu 26.04)
-    - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
+    - [Python 3.11 - 3.15, 64-bit](https://www.python.org/downloads/)
     </TabItem>
   </Tabs>
   </TabItem>
@@ -218,12 +218,12 @@ to learn more about the release types.
     - [Homebrew](https://brew.sh/)
     - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
     - GCC 11.3.0 (for Ubuntu 22.04), GCC 13.2.0 (for Ubuntu 24.04) or GCC 15.2.0 (for Ubuntu 26.04)
-    - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
+    - [Python 3.11 - 3.15, 64-bit](https://www.python.org/downloads/)
     </TabItem>
     <TabItem value="macos" label="macOS">
     - [Homebrew](https://brew.sh/)
     - [CMake 3.26 or higher](https://cmake.org/download/) (choose "macOS 10.13 or later"). Add `/Applications/CMake.app/Contents/bin` to path (for default installation).
-    - [Python 3.10 - 3.14](https://www.python.org/downloads/mac-osx/) . Install and add it to path.
+    - [Python 3.11 - 3.15](https://www.python.org/downloads/mac-osx/) . Install and add it to path.
     - Apple Xcode Command Line Tools. In the terminal, run `xcode-select --install` from any directory to install it.
     - (Optional) Apple Xcode IDE (not required for OpenVINO™, but useful for development)
     </TabItem>
@@ -234,17 +234,17 @@ to learn more about the release types.
     <TabItem value="linux" label="Linux">
     All x86\_64 / arm64 architectures are supported.
 
-    - [Node.js version 21.0.0 and higher](https://nodejs.org/en/download/package-manager)
+    - [Node.js version 22.0.0 and higher](https://nodejs.org/en/download/package-manager)
     </TabItem>
     <TabItem value="macos" label="macOS">
     All x86\_64 / arm64 architectures are supported, however, only for CPU inference.
 
-    - [Node.js version 21.0.0 and higher](https://nodejs.org/en/download/package-manager)
+    - [Node.js version 22.0.0 and higher](https://nodejs.org/en/download/package-manager)
     </TabItem>
     <TabItem value="windows" label="Windows">
     All x86\_64 architectures are supported. Windows ARM is not supported.
 
-    - [Node.js version 21.0.0 and higher](https://nodejs.org/en/download/package-manager/)
+    - [Node.js version 22.0.0 and higher](https://nodejs.org/en/download/package-manager/)
     </TabItem>
   </Tabs>
   </TabItem>
@@ -267,7 +267,7 @@ to learn more about the release types.
 
     - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
     - GCC 8.4.1
-    - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
+    - [Python 3.11 - 3.15, 64-bit](https://www.python.org/downloads/)
     </TabItem>
   </Tabs>
   </TabItem>
@@ -280,7 +280,7 @@ to learn more about the release types.
 
     - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
     - GCC 8.2.0
-    - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
+    - [Python 3.11 - 3.15, 64-bit](https://www.python.org/downloads/)
     </TabItem>
   </Tabs>
   </TabItem>
