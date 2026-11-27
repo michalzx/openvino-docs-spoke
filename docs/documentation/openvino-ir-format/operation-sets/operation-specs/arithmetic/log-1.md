@@ -1,5 +1,5 @@
 ---
-sidebar_position: 118
+sidebar_position: 117
 sidebar_label: "Log"
 description: "Learn about Log-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

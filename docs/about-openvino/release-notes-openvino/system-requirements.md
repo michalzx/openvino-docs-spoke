@@ -21,7 +21,7 @@ installation.
 
 <Tabs>
   <TabItem value="supported-hardware" label="Supported Hardware">
-  - Intel® Core™ Ultra Series 1, Series 2 and Series 3
+  - Intel® Core™ Ultra Series 1 and Series 2
   - Intel® Xeon® 6 processor
   - Intel Atom® Processor X Series
   - Intel Atom® processor with Intel® SSE4.2 support
@@ -33,13 +33,14 @@ installation.
   <TabItem value="supported-operating-systems" label="Supported Operating Systems">
   - Windows 11, 64-bit
   - Windows 10, 64-bit
-  - Ubuntu 26.04 long-term support (LTS), 64-bit (Kernel 7.0+)
   - Ubuntu 24.04 long-term support (LTS), 64-bit (Kernel 6.8+)
   - Ubuntu 22.04 long-term support (LTS), 64-bit (Kernel 5.15+)
-  - macOS 12.6 and above, ARM64
+  - Ubuntu 20.04 long-term support (LTS), 64-bit (Kernel 5.15+)
+  - macOS 12.6 and above, 64-bit and ARM64
+  - CentOS 7
   - Red Hat Enterprise Linux (RHEL) 8 and 9, 64-bit
   - openSUSE Tumbleweed, 64-bit and ARM64
-  - Ubuntu 22.04 ARM64
+  - Ubuntu 20.04 ARM64
   </TabItem>
 </Tabs>
 
@@ -59,9 +60,10 @@ installation.
   <TabItem value="supported-operating-systems" label="Supported Operating Systems">
   - Windows 11, 64-bit
   - Windows 10, 64-bit
-  - Ubuntu 26.04 long-term support (LTS), 64-bit (Kernel 7.0+)
   - Ubuntu 24.04 long-term support (LTS), 64-bit
   - Ubuntu 22.04 long-term support (LTS), 64-bit
+  - Ubuntu 20.04 long-term support (LTS), 64-bit
+  - CentOS 7
   - Red Hat Enterprise Linux (RHEL) 8 and 9, 64-bit
   </TabItem>
   <TabItem value="additional-considerations" label="Additional considerations">
@@ -70,6 +72,9 @@ installation.
   - Processor graphics are not included in all processors. See
     [Product Specifications](https://ark.intel.com/)
     for information about your processor.
+  - While this release of OpenVINO supports Ubuntu 20.04, the driver stack
+    for Intel discrete graphic cards does not fully support Ubuntu 20.04.
+    We recommend using Ubuntu 22.04 and later when executing on discrete graphics.
   - OpenCL™ driver versions required may vary, depending on hardware and operating Systems
     used. Consult driver documentation to select the best version for your setup.
   </TabItem>
@@ -97,6 +102,7 @@ installation.
   <TabItem value="linux-os" label="Linux OS">
   - Ubuntu 24.04 with Linux kernel 6.8+
   - Ubuntu 22.04 with Linux kernel 5.15+
+  - Ubuntu 20.04 with Linux kernel 5.15+
   - Red Hat Enterprise Linux 9.3-9.4 with Linux kernel 5.4
 
   Build environment components:
@@ -107,7 +113,7 @@ installation.
   - GNU Compiler Collection and CMake are needed for building from source:
     
     - [GNU Compiler Collection (GCC)](https://www.gnu.org/software/gcc/) 7.5 and above
-    - [CMake](https://cmake.org/download/) 3.26 or higher
+    - [CMake](https://cmake.org/download/) 3.13 or higher
 
   Higher versions of kernel might be required for 10th Gen Intel® Core™ Processors and above,
   Intel® Core™ Ultra Processors, 4th Gen Intel® Xeon® Scalable Processors and above
@@ -122,7 +128,7 @@ installation.
   Build environment components:
 
   - [Microsoft Visual Studio 2019 or later](https://visualstudio.microsoft.com/downloads/)
-  - [CMake](https://cmake.org/download/) 3.26 or higher
+  - [CMake](https://cmake.org/download/) 3.16 or higher
   - [Python](https://www.python.org/downloads/) 3.10-3.14
   - [Intel® HD Graphics Driver](https://downloadcenter.intel.com/product/80939/Graphics-Drivers)
     required for inference on GPU
@@ -133,7 +139,7 @@ installation.
   Build environment components:
 
   - [Xcode](https://developer.apple.com/xcode/) 10.3
-  - [CMake](https://cmake.org/download/) 3.26 or higher
+  - [CMake](https://cmake.org/download/) 3.13 or higher
   - [Python](https://www.python.org/downloads/) 3.10-3.14
   </TabItem>
   <TabItem value="dl-framework-versions" label="DL framework versions:">
@@ -163,21 +169,40 @@ to learn more about the release types.
   <TabItem value="archive" label="Archive">
   <Tabs>
     <TabItem value="linux" label="Linux">
-    - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
+    - [CMake 3.13 or higher, 64-bit](https://cmake.org/download/)
     - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
     - GCC:
       
       <Tabs>
         <TabItem value="ubuntu" label="Ubuntu">
-        - GCC 11.3.0 (for Ubuntu 22.04), GCC 13.2.0 (for Ubuntu 24.04) or GCC 15.2.0 (for Ubuntu 26.04)
+        - GCC 9.3.0 (for Ubuntu 20.04), GCC 11.3.0 (for Ubuntu 22.04) or GCC 13.2.0 (for Ubuntu 24.04)
         </TabItem>
         <TabItem value="rhel-8" label="RHEL 8">
         - GCC 8.4.1
         </TabItem>
+        <TabItem value="centos-7" label="CentOS 7">
+        - GCC 8.3.1
+          
+          Use the following instructions to install it:
+          
+          Install GCC 8.3.1 via devtoolset-8
+          
+          ```bash
+          sudo yum update -y && sudo yum install -y centos-release-scl epel-release
+          sudo yum install -y devtoolset-8
+          ```
+          
+          Enable devtoolset-8 and check current gcc version
+          
+          ```bash
+          source /opt/rh/devtoolset-8/enable
+          gcc -v
+          ```
+        </TabItem>
       </Tabs>
     </TabItem>
     <TabItem value="macos" label="macOS">
-    - [CMake 3.26 or higher](https://cmake.org/download/) (choose "macOS 10.13 or later"). Add `/Applications/CMake.app/Contents/bin` to path (for default install).
+    - [CMake 3.13 or higher](https://cmake.org/download/) (choose "macOS 10.13 or later"). Add `/Applications/CMake.app/Contents/bin` to path (for default install).
     - [Python 3.10 - 3.14](https://www.python.org/downloads/mac-osx/) (choose 3.10 - 3.14). Install and add to path.
     - Apple Xcode Command Line Tools. In the terminal, run `xcode-select --install` from any directory
     - (Optional) Apple Xcode IDE (not required for OpenVINO™, but useful for development)
@@ -185,7 +210,7 @@ to learn more about the release types.
     <TabItem value="windows" label="Windows">
     - [C++ libraries (included in Visual Studio redistributable)](https://aka.ms/vs/17/release/vc_redist.x64.exe) (a core dependency for OpenVINO Runtime)
     - [Microsoft Visual Studio 2019 or later](http://visualstudio.microsoft.com/downloads/) (for development and app compilation with OpenVINO)
-    - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/) (optional, only required for building sample applications)
+    - [CMake 3.14 or higher, 64-bit](https://cmake.org/download/) (optional, only required for building sample applications)
     - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/windows/)
 
     > **Note:**
@@ -206,8 +231,8 @@ to learn more about the release types.
   <TabItem value="apt-sysreq" label="APT">
   <Tabs>
     <TabItem value="linux" label="Linux">
-    - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
-    - GCC 11.3.0 (for Ubuntu 22.04), GCC 13.2.0 (for Ubuntu 24.04) or GCC 15.2.0 (for Ubuntu 26.04)
+    - [CMake 3.13 or higher, 64-bit](https://cmake.org/download/)
+    - GCC 9.3.0 (for Ubuntu 20.04), GCC 11.3.0 (for Ubuntu 22.04) or GCC 13.2.0 (for Ubuntu 24.04)
     - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
     </TabItem>
   </Tabs>
@@ -216,13 +241,13 @@ to learn more about the release types.
   <Tabs>
     <TabItem value="linux" label="Linux">
     - [Homebrew](https://brew.sh/)
-    - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
-    - GCC 11.3.0 (for Ubuntu 22.04), GCC 13.2.0 (for Ubuntu 24.04) or GCC 15.2.0 (for Ubuntu 26.04)
+    - [CMake 3.13 or higher, 64-bit](https://cmake.org/download/)
+    - GCC 9.3.0 (for Ubuntu 20.04), GCC 11.3.0 (for Ubuntu 22.04) or GCC 13.2.0 (for Ubuntu 24.04)
     - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
     </TabItem>
     <TabItem value="macos" label="macOS">
     - [Homebrew](https://brew.sh/)
-    - [CMake 3.26 or higher](https://cmake.org/download/) (choose "macOS 10.13 or later"). Add `/Applications/CMake.app/Contents/bin` to path (for default installation).
+    - [CMake 3.13 or higher](https://cmake.org/download/) (choose "macOS 10.13 or later"). Add `/Applications/CMake.app/Contents/bin` to path (for default installation).
     - [Python 3.10 - 3.14](https://www.python.org/downloads/mac-osx/) . Install and add it to path.
     - Apple Xcode Command Line Tools. In the terminal, run `xcode-select --install` from any directory to install it.
     - (Optional) Apple Xcode IDE (not required for OpenVINO™, but useful for development)
@@ -265,7 +290,7 @@ to learn more about the release types.
 
     Software:
 
-    - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
+    - [CMake 3.13 or higher, 64-bit](https://cmake.org/download/)
     - GCC 8.4.1
     - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
     </TabItem>
@@ -278,7 +303,7 @@ to learn more about the release types.
 
     Software:
 
-    - [CMake 3.26 or higher, 64-bit](https://cmake.org/download/)
+    - [CMake 3.13 or higher, 64-bit](https://cmake.org/download/)
     - GCC 8.2.0
     - [Python 3.10 - 3.14, 64-bit](https://www.python.org/downloads/)
     </TabItem>

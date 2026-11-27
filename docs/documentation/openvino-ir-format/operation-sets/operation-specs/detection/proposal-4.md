@@ -1,5 +1,5 @@
 ---
-sidebar_position: 165
+sidebar_position: 164
 sidebar_label: "Proposal"
 description: "Learn about Proposal-4 - an object detection operation, which can be performed on three required input tensors."
 ---

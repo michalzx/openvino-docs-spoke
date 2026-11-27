@@ -1,5 +1,5 @@
 ---
-sidebar_position: 130
+sidebar_position: 129
 sidebar_label: "MaxPool"
 description: "Learn about MaxPool-8 - a pooling operation, which can be performed on a 3D, 4D or 5D input tensor."
 ---

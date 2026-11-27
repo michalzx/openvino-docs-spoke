@@ -1,5 +1,5 @@
 ---
-sidebar_position: 160
+sidebar_position: 159
 sidebar_label: "Power"
 description: "Learn about Power-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

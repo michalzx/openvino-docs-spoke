@@ -1,5 +1,5 @@
 ---
-sidebar_position: 120
+sidebar_position: 119
 sidebar_label: "LogicalNot"
 description: "Learn about LogicalNot-1 - an element-wise, logical binary operation, which can be performed on a single input tensor."
 ---

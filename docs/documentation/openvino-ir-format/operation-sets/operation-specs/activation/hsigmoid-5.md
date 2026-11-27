@@ -1,5 +1,5 @@
 ---
-sidebar_position: 97
+sidebar_position: 96
 sidebar_label: "HSigmoid"
 description: "Learn about HSigmoid-5 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

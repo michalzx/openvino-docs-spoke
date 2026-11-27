@@ -1,5 +1,5 @@
 ---
-sidebar_position: 214
+sidebar_position: 213
 sidebar_label: "Slice"
 description: "Learn about Slice-8 - a data movement operation, which can be performed on four required and one optional input tensor."
 ---

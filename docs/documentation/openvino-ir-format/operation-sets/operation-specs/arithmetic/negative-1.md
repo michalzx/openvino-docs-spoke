@@ -1,5 +1,5 @@
 ---
-sidebar_position: 141
+sidebar_position: 140
 sidebar_label: "Negative"
 description: "Learn about Negative-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

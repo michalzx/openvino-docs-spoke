@@ -1,5 +1,5 @@
 ---
-sidebar_position: 203
+sidebar_position: 202
 sidebar_label: "SearchSorted"
 description: "Learn about SearchSorted - a sorting and maximization operation, which requires two input tensors."
 ---

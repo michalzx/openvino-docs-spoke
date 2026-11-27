@@ -1,5 +1,5 @@
 ---
-sidebar_position: 212
+sidebar_position: 211
 sidebar_label: "Sin"
 description: "Learn about Sin-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

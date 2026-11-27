@@ -1,5 +1,5 @@
 ---
-sidebar_position: 219
+sidebar_position: 218
 sidebar_label: "SoftSign"
 description: "Learn about SoftSign-9 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

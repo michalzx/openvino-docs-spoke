@@ -1,5 +1,5 @@
 ---
-sidebar_position: 82
+sidebar_position: 81
 sidebar_label: "Gather"
 description: "Learn about Gather-1 - a data movement operation, which can be performed on three required input tensors."
 ---

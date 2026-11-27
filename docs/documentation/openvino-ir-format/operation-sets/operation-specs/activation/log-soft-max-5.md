@@ -1,5 +1,5 @@
 ---
-sidebar_position: 123
+sidebar_position: 122
 sidebar_label: "LogSoftMax"
 description: "Learn about LogSoftmax-5 - an activation operation, which can be performed on a single tensor in OpenVINO."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 149
+sidebar_position: 148
 sidebar_label: "NormalizeL2"
 description: "Learn about MVN-1 - a normalization operation, which can be performed on two required input tensors."
 ---

@@ -16,4 +16,3 @@ If you want to install OpenVINO™ Runtime on Windows, you have the following op
 - [Install OpenVINO using Docker](../install-openvino-docker-linux.md)
 - [Install OpenVINO using Conan Package Manager](../install-openvino-conan.md)
 - [Install OpenVINO using npm](../install-openvino-npm.md)
-- [Install OpenVINO using WinGet](../install-openvino-winget.md)

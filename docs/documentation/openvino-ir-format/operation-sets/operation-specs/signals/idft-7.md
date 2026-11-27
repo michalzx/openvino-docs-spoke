@@ -1,5 +1,5 @@
 ---
-sidebar_position: 102
+sidebar_position: 101
 sidebar_label: "Inverse Discrete Fourier Transformation (IDFT)"
 description: "Learn about IDFT-7 - a signal processing operation, which can be performed on two required and one optional input tensor."
 ---

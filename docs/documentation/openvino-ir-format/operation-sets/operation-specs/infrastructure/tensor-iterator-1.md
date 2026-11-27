@@ -1,5 +1,5 @@
 ---
-sidebar_position: 236
+sidebar_position: 235
 sidebar_label: "TensorIterator"
 description: "Learn about TensorIterator-1 - an infrastructure operation, which can be performed on multiple input tensors of any supported type and shape."
 ---

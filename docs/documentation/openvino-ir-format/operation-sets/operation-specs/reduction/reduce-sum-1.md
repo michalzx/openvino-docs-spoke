@@ -1,5 +1,5 @@
 ---
-sidebar_position: 181
+sidebar_position: 180
 sidebar_label: "ReduceSum"
 description: "Learn about ReduceSum-1 - a reduction operation, which can be performed on two required input tensors."
 ---

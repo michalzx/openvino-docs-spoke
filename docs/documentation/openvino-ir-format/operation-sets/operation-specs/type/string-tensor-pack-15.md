@@ -1,5 +1,5 @@
 ---
-sidebar_position: 230
+sidebar_position: 229
 sidebar_label: "StringTensorPack"
 description: "Learn about StringTensorPack-15 - operation which packs a concatenated batch of strings into a batched string tensor."
 ---

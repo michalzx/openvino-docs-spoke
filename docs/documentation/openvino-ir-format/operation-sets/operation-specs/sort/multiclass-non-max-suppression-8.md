@@ -1,5 +1,5 @@
 ---
-sidebar_position: 137
+sidebar_position: 136
 sidebar_label: "MulticlassNonMaxSuppression"
 description: "Learn about MulticlassNonMaxSuppression-8 - a sorting and maximization operation, which can be performed on two required input tensors."
 ---

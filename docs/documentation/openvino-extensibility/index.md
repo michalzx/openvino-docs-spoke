@@ -165,13 +165,9 @@ endif()
 
 find_package(OpenVINO REQUIRED PATHS "${OpenVINO_DIR_PY}")
 
-add_library(${TARGET_NAME} MODULE)
+set(SRC identity.cpp ov_extension.cpp)
 
-target_sources(${TARGET_NAME}
-    PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/identity.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/identity.hpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/ov_extension.cpp)
+add_library(${TARGET_NAME} MODULE ${SRC})
 
 target_link_libraries(${TARGET_NAME} PRIVATE openvino::runtime)
 

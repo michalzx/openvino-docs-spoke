@@ -1,5 +1,5 @@
 ---
-sidebar_position: 94
+sidebar_position: 93
 sidebar_label: "GroupConvolution"
 description: "Learn about GroupConvolution-1 - a 1D, 2D or 3D, convolution operation, which can be performed on input and kernel tensors in OpenVINO."
 ---

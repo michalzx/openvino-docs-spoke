@@ -1,5 +1,5 @@
 ---
-sidebar_position: 197
+sidebar_position: 196
 sidebar_label: "ScaledDotProductAttention"
 description: "Learn about ScaledDotProductAttention-13 - a basic block for the transformer attention mechanism."
 ---

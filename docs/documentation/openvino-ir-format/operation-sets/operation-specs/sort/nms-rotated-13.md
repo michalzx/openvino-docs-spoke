@@ -1,5 +1,5 @@
 ---
-sidebar_position: 142
+sidebar_position: 141
 sidebar_label: "NMSRotated"
 description: "Learn about NMSRotated-13 - a sorting and maximization operation, which requires five input tensors."
 ---

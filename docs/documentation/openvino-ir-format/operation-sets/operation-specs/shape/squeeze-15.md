@@ -1,5 +1,5 @@
 ---
-sidebar_position: 227
+sidebar_position: 226
 sidebar_label: "Squeeze"
 description: "Learn about Squeeze-15 - a shape manipulation operation, which can be performed on one required and one optional input tensor."
 ---

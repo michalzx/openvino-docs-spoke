@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-The basic quantization flow is the simplest way to apply 8-bit quantization to the model. It is available for models in the following frameworks: OpenVINO, PyTorch, and ONNX. The basic quantization flow is based on the following steps:
+The basic quantization flow is the simplest way to apply 8-bit quantization to the model. It is available for models in the following frameworks: OpenVINO, PyTorch, TensorFlow 2.x, and ONNX. The basic quantization flow is based on the following steps:
 
 - Set up an environment and install dependencies.
 - Prepare a representative **calibration dataset** that is used to estimate quantization parameters of the activations within the model, for example, of 300 samples.
@@ -80,6 +80,20 @@ The transformation function is a function that takes a sample from the dataset a
   calibration_dataset = nncf.Dataset(calibration_loader, transform_fn)
   ```
   </TabItem>
+  <TabItem value="tensorflow" label="TensorFlow">
+  ```python
+  import nncf
+  import tensorflow_datasets as tfds
+
+  calibration_loader = tfds.load(...)
+
+  def transform_fn(data_item):
+      images, _ = data_item
+      return images
+
+  calibration_dataset = nncf.Dataset(calibration_loader, transform_fn)
+  ```
+  </TabItem>
   <TabItem value="torch-fx" label="TorchFX">
   ```python
   import nncf
@@ -124,6 +138,14 @@ See the [example section](#examples-of-how-to-apply-nncf-post-training-quantizat
   ```python
   import onnx
   model = onnx.load("model_path")
+
+  quantized_model = nncf.quantize(model, calibration_dataset)
+  ```
+  </TabItem>
+  <TabItem value="tensorflow" label="TensorFlow">
+  ```python
+  import tensorflow as tf
+  model = tf.saved_model.load("model_path")
 
   quantized_model = nncf.quantize(model, calibration_dataset)
   ```
@@ -184,6 +206,23 @@ If you have not already installed OpenVINO developer tools, install it with `pip
   onnx.save(quantized_model, quantized_model_path)
 
   ov_quantized_model = ov.convert_model(quantized_model_path)
+
+  # compile the model to transform quantized operations to int8
+  model_int8 = ov.compile_model(ov_quantized_model)
+
+  input_fp32 = ... # FP32 model input
+  res = model_int8(input_fp32)
+
+  # save the model
+  ov.save_model(ov_quantized_model, "quantized_model.xml")
+  ```
+  </TabItem>
+  <TabItem value="tensorflow" label="TensorFlow">
+  ```python
+  import openvino as ov
+
+  # convert TensorFlow model to OpenVINO model
+  ov_quantized_model = ov.convert_model(quantized_model)
 
   # compile the model to transform quantized operations to int8
   model_int8 = ov.compile_model(ov_quantized_model)
@@ -290,3 +329,4 @@ If the accuracy of the quantized model is not satisfactory, you can try to use t
 - [Post-Training Quantization of MobileNet v2 PyTorch Model](https://github.com/openvinotoolkit/nncf/blob/develop/examples/post_training_quantization/torch/mobilenet_v2)
 - [Post-Training Quantization of SSD PyTorch Model](https://github.com/openvinotoolkit/nncf/blob/develop/examples/post_training_quantization/torch/ssd300_vgg16)
 - [Post-Training Quantization of MobileNet v2 ONNX Model](https://github.com/openvinotoolkit/nncf/blob/develop/examples/post_training_quantization/onnx/mobilenet_v2)
+- [Post-Training Quantization of MobileNet v2 TensorFlow Model](https://github.com/openvinotoolkit/nncf/blob/develop/examples/post_training_quantization/tensorflow/mobilenet_v2)

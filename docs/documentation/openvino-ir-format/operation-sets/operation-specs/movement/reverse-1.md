@@ -1,5 +1,5 @@
 ---
-sidebar_position: 186
+sidebar_position: 185
 sidebar_label: "Reverse"
 description: "Learn about Reverse-1 - a data movement operation, which can be performed on one required and one optional input tensor."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 182
+sidebar_position: 181
 sidebar_label: "RegionYolo"
 description: "Learn about RegionYolo-1 - an object detection operation, which can be performed on a 4D input tensor."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 231
+sidebar_position: 230
 sidebar_label: "StringTensorUnpack"
 description: "Learn about StringTensorUnpack-15 - operation which unpacks a batch of strings into three tensors."
 ---

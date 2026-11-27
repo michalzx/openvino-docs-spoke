@@ -1,5 +1,5 @@
 ---
-sidebar_position: 115
+sidebar_position: 114
 sidebar_label: "LSTMSequence"
 description: "Learn about LSTMSequence-5 - a sequence processing operation, which can be performed on seven required input tensors."
 ---

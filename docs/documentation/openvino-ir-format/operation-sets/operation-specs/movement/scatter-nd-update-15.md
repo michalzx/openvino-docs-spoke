@@ -1,5 +1,5 @@
 ---
-sidebar_position: 201
+sidebar_position: 200
 sidebar_label: "ScatterNDUpdate"
 description: "Learn about ScatterNDUpdate-15 - a data movement operation, which can be performed on three required input tensors."
 ---

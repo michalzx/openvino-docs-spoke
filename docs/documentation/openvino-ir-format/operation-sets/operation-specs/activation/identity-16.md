@@ -1,5 +1,5 @@
 ---
-sidebar_position: 101
+sidebar_position: 100
 sidebar_label: "Identity"
 description: "Learn about Identity-16 - a simple operation that forwards the input to the output."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 135
+sidebar_position: 134
 sidebar_label: "Mish"
 description: "Learn about Mish-4 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

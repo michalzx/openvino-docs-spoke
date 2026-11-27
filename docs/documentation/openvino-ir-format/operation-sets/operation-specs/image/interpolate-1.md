@@ -1,5 +1,5 @@
 ---
-sidebar_position: 106
+sidebar_position: 105
 sidebar_label: "Interpolate"
 description: "Learn about I420toRGB-8 - an image processing operation, which can be performed on two required tensors."
 ---

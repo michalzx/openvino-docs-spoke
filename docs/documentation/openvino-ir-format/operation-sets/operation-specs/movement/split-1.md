@@ -1,5 +1,5 @@
 ---
-sidebar_position: 223
+sidebar_position: 222
 sidebar_label: "Split"
 description: "Learn about Split-1 - a data movement operation, which can be performed on two required input tensors."
 ---

@@ -17,6 +17,12 @@ knowledgeable in Python programming and familiar with the training code for the 
 
 Steps required to apply QAT to the model:
 
+:::note
+Currently, NNCF for TensorFlow supports the optimization of models created using the Keras
+[Sequential API](https://www.tensorflow.org/guide/keras/sequential_model) or
+[Functional API](https://www.tensorflow.org/guide/keras/functional).
+:::
+
 ## 1. Apply Post Training Quantization to the Model
 
 Quantize the model using the [Post-Training Quantization](../quantizing-models-post-training/basic-quantization-flow.md) method.
@@ -25,6 +31,12 @@ Quantize the model using the [Post-Training Quantization](../quantizing-models-p
   <TabItem value="pytorch" label="PyTorch">
   ```python
   model = TorchModel() # instance of torch.nn.Module
+  quantized_model = nncf.quantize(model, ...)
+  ```
+  </TabItem>
+  <TabItem value="tensorflow-2" label="TensorFlow 2">
+  ```python
+  model = KerasModel() # instance of the tensorflow.keras.Model
   quantized_model = nncf.quantize(model, ...)
   ```
   </TabItem>
@@ -47,6 +59,14 @@ forward and backward passes.
   for epoch in range(0, 5):
       for i, data in enumerate(train_loader):
           ... # training loop body
+  ```
+  </TabItem>
+  <TabItem value="tensorflow-2" label="TensorFlow 2">
+  ```python
+  ... # fine-tuning preparations, e.g. dataset, loss, optimization setup, etc.
+
+  # tune quantized model for 5 epochs the same way as the baseline
+  quantized_model.fit(train_dataset, epochs=5)
   ```
   </TabItem>
 </Tabs>
@@ -75,6 +95,23 @@ To save a model checkpoint, use the following API:
   torch.save(checkpoint, path_to_checkpoint)
   ```
   </TabItem>
+  <TabItem value="tensorflow-2" label="TensorFlow 2">
+  ```python
+  from nncf.tensorflow import ConfigState
+  from nncf.tensorflow import get_config
+  from nncf.tensorflow.callbacks.checkpoint_callback import CheckpointManagerCallback
+
+  nncf_config = get_config(quantized_model)
+  checkpoint = tf.train.Checkpoint(model=quantized_model,
+                                   nncf_config_state=ConfigState(nncf_config),
+                                   ... # the rest of the user-defined objects to save
+                                   )
+  callbacks = []
+  callbacks.append(CheckpointManagerCallback(checkpoint, path_to_checkpoint))
+  ...
+  quantized_model.fit(..., callbacks=callbacks)
+  ```
+  </TabItem>
 </Tabs>
 
 ## 4. (Optional) Restore from Checkpoint
@@ -89,6 +126,22 @@ To restore the model from checkpoint, use the following API:
   quantized_model = nncf.torch.load_from_config(model, nncf_config, example_input)
   state_dict = resuming_checkpoint['state_dict']
   model.load_state_dict(state_dict)
+  ```
+  </TabItem>
+  <TabItem value="tensorflow-2" label="TensorFlow 2">
+  ```python
+  from nncf.tensorflow import ConfigState
+  from nncf.tensorflow import load_from_config
+
+  checkpoint = tf.train.Checkpoint(nncf_config_state=ConfigState())
+  checkpoint.restore(path_to_checkpoint)
+
+  quantized_model = load_from_config(model, checkpoint.nncf_config_state.config)
+
+  checkpoint = tf.train.Checkpoint(model=quantized_model
+                                   ... # the rest of the user-defined objects to load
+                                   )
+  checkpoint.restore(path_to_checkpoint)
   ```
   </TabItem>
 </Tabs>
@@ -117,6 +170,23 @@ any additional steps.
   ov.save_model(ov_quantized_model, "quantized_model.xml")
   ```
   </TabItem>
+  <TabItem value="tensorflow-2" label="TensorFlow 2">
+  ```python
+  import openvino as ov
+
+  # convert TensorFlow model to OpenVINO model
+  ov_quantized_model = ov.convert_model(quantized_model)
+
+  # compile the model to transform quantized operations to int8
+  model_int8 = ov.compile_model(ov_quantized_model)
+
+  input_fp32 = ... # FP32 model input
+  res = model_int8(input_fp32)
+
+  # save the model
+  ov.save_model(ov_quantized_model, "quantized_model.xml")
+  ```
+  </TabItem>
 </Tabs>
 
 For more details, see the corresponding [documentation](../../running-inference/index.md).
@@ -125,3 +195,4 @@ For more details, see the corresponding [documentation](../../running-inference/
 
 - [Quantization-aware Training of Resnet18 PyTorch Model](https://github.com/openvinotoolkit/nncf/tree/develop/examples/quantization_aware_training/torch/resnet18)
 - [Quantization-aware Training of STFPM PyTorch Model](https://github.com/openvinotoolkit/nncf/tree/develop/examples/quantization_aware_training/torch/anomalib)
+- [Quantization-aware Training of MobileNet v2 TensorFlow Model](https://github.com/openvinotoolkit/nncf/tree/develop/examples/quantization_aware_training/tensorflow/mobilenet_v2)

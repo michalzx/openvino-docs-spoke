@@ -1,5 +1,5 @@
 ---
-sidebar_position: 96
+sidebar_position: 95
 sidebar_label: "HardSigmoid"
 description: "Learn about HardSigmoid-1 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

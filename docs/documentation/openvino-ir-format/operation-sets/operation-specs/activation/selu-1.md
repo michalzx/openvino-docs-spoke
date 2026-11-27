@@ -1,5 +1,5 @@
 ---
-sidebar_position: 206
+sidebar_position: 205
 sidebar_label: "Selu"
 description: "Learn about SeLU-1 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

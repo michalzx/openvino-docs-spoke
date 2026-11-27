@@ -1,5 +1,5 @@
 ---
-sidebar_position: 86
+sidebar_position: 85
 sidebar_label: "GatherND"
 description: "Learn about GatherND-5 - a data movement operation, which can be performed on two required input tensors."
 ---

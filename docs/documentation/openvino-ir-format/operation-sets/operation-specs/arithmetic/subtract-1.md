@@ -1,5 +1,5 @@
 ---
-sidebar_position: 232
+sidebar_position: 231
 sidebar_label: "Subtract"
 description: "Learn about Subtract-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 229
+sidebar_position: 228
 sidebar_label: "StridedSlice"
 description: "Learn about StridedSlice-1 - a data movement operation, which can be performed on three required and one optional input tensor."
 ---

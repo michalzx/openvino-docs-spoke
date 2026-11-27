@@ -1,5 +1,5 @@
 ---
-sidebar_position: 146
+sidebar_position: 145
 sidebar_label: "NonMaxSuppression"
 description: "Learn about NonMaxSuppression-5 - a sorting and maximization operation, which can be performed on two required and four optional input tensors."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 110
+sidebar_position: 109
 sidebar_label: "IsFinite"
 description: "Learn about IsFinite-10 - an element-wise, comparison operation, which can be performed on a single tensor in OpenVINO."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 209
+sidebar_position: 208
 sidebar_label: "ShuffleChannels"
 description: "Learn about ShuffleChannels-1 - a data movement operation, which can be performed on a single input tensor."
 ---

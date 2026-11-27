@@ -1,5 +1,5 @@
 ---
-sidebar_position: 225
+sidebar_position: 224
 sidebar_label: "SquaredDifference"
 description: "Learn about SquaredDifference-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

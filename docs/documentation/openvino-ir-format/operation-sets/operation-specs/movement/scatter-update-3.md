@@ -1,5 +1,5 @@
 ---
-sidebar_position: 202
+sidebar_position: 201
 sidebar_label: "ScatterUpdate"
 description: "Learn about ScatterUpdate-3 - a data movement operation, which can be performed on four required input tensors."
 ---

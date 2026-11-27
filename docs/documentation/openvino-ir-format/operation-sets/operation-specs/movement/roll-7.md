@@ -1,5 +1,5 @@
 ---
-sidebar_position: 195
+sidebar_position: 194
 sidebar_label: "Roll"
 description: "Learn about Roll-7 - a data movement operation, which can be performed on three required input tensors."
 ---

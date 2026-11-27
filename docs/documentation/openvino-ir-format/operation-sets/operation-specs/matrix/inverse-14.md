@@ -1,5 +1,5 @@
 ---
-sidebar_position: 109
+sidebar_position: 108
 sidebar_label: "Inverse"
 description: "Learn about Inverse-14 - a matrix operation that computes the inverse or adjoint for one matrix or a batch of input matrice."
 ---

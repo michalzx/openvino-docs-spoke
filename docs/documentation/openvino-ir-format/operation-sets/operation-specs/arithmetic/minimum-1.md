@@ -1,5 +1,5 @@
 ---
-sidebar_position: 134
+sidebar_position: 133
 sidebar_label: "Minimum"
 description: "Learn about Minimum-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

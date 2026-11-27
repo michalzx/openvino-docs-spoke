@@ -1,5 +1,5 @@
 ---
-sidebar_position: 111
+sidebar_position: 110
 sidebar_label: "IsInf"
 description: "Learn about IsInf - an element-wise, comparison operation, which can be performed on a single tensor in OpenVINO."
 ---

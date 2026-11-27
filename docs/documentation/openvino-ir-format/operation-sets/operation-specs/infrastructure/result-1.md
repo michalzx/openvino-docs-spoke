@@ -1,5 +1,5 @@
 ---
-sidebar_position: 185
+sidebar_position: 184
 sidebar_label: "Result"
 description: "Learn about Result-1 - an infrastructure operation, which can be performed on a single input tensor to specify output of the model."
 ---

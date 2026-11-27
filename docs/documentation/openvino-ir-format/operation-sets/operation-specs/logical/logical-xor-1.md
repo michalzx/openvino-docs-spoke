@@ -1,5 +1,5 @@
 ---
-sidebar_position: 122
+sidebar_position: 121
 sidebar_label: "LogicalXor"
 description: "Learn about LogicalXor-1 - an element-wise, logical binary operation, which can be performed on two required input tensors."
 ---

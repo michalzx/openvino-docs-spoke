@@ -1,5 +1,5 @@
 ---
-sidebar_position: 140
+sidebar_position: 139
 sidebar_label: "Multiply"
 description: "Learn about Multiply-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 128
+sidebar_position: 127
 sidebar_label: "MatrixNonMaxSuppression"
 description: "Learn about MatrixNonMaxSuppression-8 - a sorting and maximization operation, which can be performed on two required input tensors."
 ---

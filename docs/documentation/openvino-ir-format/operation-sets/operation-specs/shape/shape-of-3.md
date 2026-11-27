@@ -1,5 +1,5 @@
 ---
-sidebar_position: 208
+sidebar_position: 207
 sidebar_label: "ShapeOf"
 description: "Learn about ShapeOf-3 - a shape manipulation operation, which can be performed on an arbitrary input tensor."
 ---

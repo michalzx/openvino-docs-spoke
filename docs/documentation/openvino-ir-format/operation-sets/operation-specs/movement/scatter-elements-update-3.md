@@ -1,5 +1,5 @@
 ---
-sidebar_position: 198
+sidebar_position: 197
 sidebar_label: "ScatterElementsUpdate"
 description: "Learn about ScatterElementsUpdate-3 - a data movement operation, which can be performed on four required input tensors."
 ---

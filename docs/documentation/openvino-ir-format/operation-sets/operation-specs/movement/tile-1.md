@@ -1,5 +1,5 @@
 ---
-sidebar_position: 237
+sidebar_position: 236
 sidebar_label: "Tile"
 description: "Learn about Tile-1 - a data movement operation, which can be performed on two required input tensors."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 133
+sidebar_position: 132
 sidebar_label: "Maximum"
 description: "Learn about Maximum-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

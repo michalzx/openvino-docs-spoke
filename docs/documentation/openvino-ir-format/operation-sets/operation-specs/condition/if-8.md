@@ -1,5 +1,5 @@
 ---
-sidebar_position: 105
+sidebar_position: 104
 sidebar_label: "If"
 description: "Learn about If-8 - an element-wise, condition operation, which can be performed on multiple tensors in OpenVINO."
 ---

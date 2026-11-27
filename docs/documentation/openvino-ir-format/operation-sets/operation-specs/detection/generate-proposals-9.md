@@ -1,5 +1,5 @@
 ---
-sidebar_position: 90
+sidebar_position: 89
 sidebar_label: "GenerateProposals"
 description: "Learn about GenerateProposals-9 - an object detection operation, which can be performed on four required input tensors."
 ---

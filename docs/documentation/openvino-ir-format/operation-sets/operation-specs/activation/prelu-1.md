@@ -1,5 +1,5 @@
 ---
-sidebar_position: 155
+sidebar_position: 154
 sidebar_label: "PReLU"
 description: "Learn about PReLU-1 -an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

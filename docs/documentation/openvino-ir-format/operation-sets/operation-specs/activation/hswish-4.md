@@ -1,5 +1,5 @@
 ---
-sidebar_position: 98
+sidebar_position: 97
 sidebar_label: "HSwish"
 description: "Learn about HSwish-4 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

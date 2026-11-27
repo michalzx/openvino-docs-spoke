@@ -1,5 +1,5 @@
 ---
-sidebar_position: 125
+sidebar_position: 124
 sidebar_label: "MVN"
 description: "Learn about MVN-1 - a normalization operation, which can be performed on a single input tensor."
 ---

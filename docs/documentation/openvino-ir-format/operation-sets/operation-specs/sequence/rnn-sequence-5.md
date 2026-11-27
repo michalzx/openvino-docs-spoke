@@ -1,5 +1,5 @@
 ---
-sidebar_position: 190
+sidebar_position: 189
 sidebar_label: "RNNSequence"
 description: "Learn about RNNSequence-5 - a sequence processing operation, which can be performed on six required input tensors."
 ---

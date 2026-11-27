@@ -1,5 +1,5 @@
 ---
-sidebar_position: 172
+sidebar_position: 171
 sidebar_label: "ReLU"
 description: "Learn about ReLU-1 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

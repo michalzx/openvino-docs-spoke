@@ -23,7 +23,8 @@ models. Check the LLM-powered Chatbot Jupyter notebook to see how GenAI works.
 [User Guide](https://docs.openvino.ai/2026/openvino-workflow/model-optimization.html)
 
 A suite of advanced algorithms for Neural Network inference optimization with minimal accuracy
-drop. NNCF applies quantization and sparsity algorithms to PyTorch models during training.
+drop. NNCF applies quantization, filter pruning, binarization, and sparsity algorithms to PyTorch
+and TensorFlow models during training.
 <hr style={{marginTop: '-12px!important', borderTop: '1px solid #383838'}}/>
 
 **OpenVINO Model Server**  

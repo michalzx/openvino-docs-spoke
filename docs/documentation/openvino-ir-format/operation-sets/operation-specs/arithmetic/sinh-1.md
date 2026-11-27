@@ -1,5 +1,5 @@
 ---
-sidebar_position: 213
+sidebar_position: 212
 sidebar_label: "Sinh"
 description: "Learn about Sinh-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

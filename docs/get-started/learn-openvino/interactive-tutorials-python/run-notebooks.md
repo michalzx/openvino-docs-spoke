@@ -110,4 +110,4 @@ If you run into issues, check the [Troubleshooting](https://github.com/openvinot
 
 ## Additional Resources
 
-- [OpenVINO™ Notebooks - Github Repository Source](https://github.com/openvinotoolkit/openvino_notebooks/)
+- [OpenVINO™ Notebooks - Github Repository](https://github.com/openvinotoolkit/openvino_notebooks/)

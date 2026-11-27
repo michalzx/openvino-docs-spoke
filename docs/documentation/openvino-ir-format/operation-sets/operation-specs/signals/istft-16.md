@@ -1,5 +1,5 @@
 ---
-sidebar_position: 104
+sidebar_position: 103
 sidebar_label: "Inverse Short Time Fourier Transformation (ISTFT)"
 description: "Learn about ISTFT-16 - a signal processing operation"
 ---

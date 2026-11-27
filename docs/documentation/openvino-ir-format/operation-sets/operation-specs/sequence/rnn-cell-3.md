@@ -1,5 +1,5 @@
 ---
-sidebar_position: 189
+sidebar_position: 188
 sidebar_label: "RNNCell"
 description: "Learn about RNNCell-3 - a sequence processing operation, which can be performed on five required input tensors."
 ---

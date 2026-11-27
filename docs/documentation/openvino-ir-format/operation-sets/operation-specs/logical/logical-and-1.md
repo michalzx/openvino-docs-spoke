@@ -1,5 +1,5 @@
 ---
-sidebar_position: 119
+sidebar_position: 118
 sidebar_label: "LogicalAnd"
 description: "Learn about LogicalAnd-1 - an element-wise, logical binary operation, which can be performed on two required input tensors."
 ---

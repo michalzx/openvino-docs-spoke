@@ -1,5 +1,5 @@
 ---
-sidebar_position: 132
+sidebar_position: 131
 sidebar_label: "Shape Calculation Rules for Pooling Operators"
 description: "Learn about output shape calculation rules for OpenVINO Pooling Operators."
 ---

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 sidebar_label: "GET STARTED"
 description: "Learn how to install Intel® Distribution of OpenVINO™ toolkit on Windows, macOS, and Linux operating systems, using various installation methods."
 ---
@@ -78,6 +77,7 @@ OpenVINO provides features to improve your model’s performance, optimize your 
 
 Use OpenVINO’s model compression tools to reduce your model’s latency and memory footprint while maintaining good accuracy.
 
+- Tutorial - [Quantization-Aware Training in TensorFlow with OpenVINO NNCF](https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/tensorflow-quantization-aware-training)
 - Tutorial - [Quantization-Aware Training in PyTorch with NNCF](https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/pytorch-quantization-aware-training)
 - [Model Optimization Guide](../openvino-workflow/model-optimization/index.md)
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 215
+sidebar_position: 214
 sidebar_label: "SliceScatter"
 description: "Learn about SliceScatter-15 - a data movement operation, which can be performed on five required input tensors."
 ---

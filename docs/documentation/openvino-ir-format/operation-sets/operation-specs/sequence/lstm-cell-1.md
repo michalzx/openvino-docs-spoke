@@ -1,5 +1,5 @@
 ---
-sidebar_position: 114
+sidebar_position: 113
 sidebar_label: "LSTMCell"
 description: "Learn about LSTMCell-1 - a sequence processing operation, which can be performed on five required and one optional input tensor."
 ---

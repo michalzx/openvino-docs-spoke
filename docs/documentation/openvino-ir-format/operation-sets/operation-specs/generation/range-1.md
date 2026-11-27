@@ -1,5 +1,5 @@
 ---
-sidebar_position: 167
+sidebar_position: 166
 sidebar_label: "Range"
 description: "Learn about Range-1 - a generation operation, which can be performed on three required input tensors."
 ---

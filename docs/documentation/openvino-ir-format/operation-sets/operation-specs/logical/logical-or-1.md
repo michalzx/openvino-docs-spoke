@@ -1,5 +1,5 @@
 ---
-sidebar_position: 121
+sidebar_position: 120
 sidebar_label: "LogicalOr"
 description: "Learn about LogicalOr-1 - an element-wise, logical binary operation, which can be performed on two required input tensors."
 ---

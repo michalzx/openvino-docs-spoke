@@ -22,7 +22,7 @@ validation function to calculate the accuracy metric.
 
 <!-- note
 
-NNCF offers a Python API, for compressing PyTorch, ONNX, and OpenVINO IR
+NNCF offers a Python API, for compressing PyTorch, TensorFlow 2.x, ONNX, and OpenVINO IR
 model formats. OpenVINO IR offers the most comprehensive support. -->
 
 ## Why 8-bit post-training quantization

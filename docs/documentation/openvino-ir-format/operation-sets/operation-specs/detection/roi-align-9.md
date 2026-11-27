@@ -1,5 +1,5 @@
 ---
-sidebar_position: 192
+sidebar_position: 191
 sidebar_label: "ROIAlign"
 description: "Learn about ROIAlign-9 - an object detection operation, which can be performed on three required input tensors."
 ---

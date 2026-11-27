@@ -1,5 +1,5 @@
 ---
-sidebar_position: 177
+sidebar_position: 176
 sidebar_label: "ReduceMax"
 description: "Learn about ReduceMax-1 - a reduction operation, which can be performed on two required input tensors."
 ---

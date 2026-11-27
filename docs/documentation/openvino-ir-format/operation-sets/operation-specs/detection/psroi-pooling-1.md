@@ -1,5 +1,5 @@
 ---
-sidebar_position: 156
+sidebar_position: 155
 sidebar_label: "PSROIPooling"
 description: "Learn about PSROIPooling-1 - an object detection operation, which can be performed on two required input tensors."
 ---

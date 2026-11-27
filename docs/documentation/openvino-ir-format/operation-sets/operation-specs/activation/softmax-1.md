@@ -1,5 +1,5 @@
 ---
-sidebar_position: 216
+sidebar_position: 215
 sidebar_label: "SoftMax"
 description: "Learn about SoftMax-1 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

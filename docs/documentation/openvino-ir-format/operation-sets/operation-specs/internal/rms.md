@@ -1,5 +1,5 @@
 ---
-sidebar_position: 188
+sidebar_position: 187
 sidebar_label: "RMS"
 description: "Learn about RMS a normalization operation."
 ---

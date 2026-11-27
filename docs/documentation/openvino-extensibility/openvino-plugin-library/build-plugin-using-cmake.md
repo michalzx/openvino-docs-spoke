@@ -107,26 +107,8 @@ $ cmake -DENABLE_FUNCTIONAL_TESTS=OFF -DOpenVINODeveloperPackage_DIR=../openvino
 ```cpp
 set(TARGET_NAME "openvino_template_plugin")
 
-set(SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/async_infer_request.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiled_model.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/config.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/plugin.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/remote_context.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/sync_infer_request.cpp
-)
-set(HEADERS
-    ${CMAKE_CURRENT_SOURCE_DIR}/async_infer_request.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/attach_cache_manager_to_paged_attention.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiled_model.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/config.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/itt.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/plugin.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/remote_context.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/remote_tensor.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/sync_infer_request.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/variable_state.hpp
-)
+file(GLOB_RECURSE SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+file(GLOB_RECURSE HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/*.hpp)
 
 if (NOT ENABLE_TEMPLATE_REGISTRATION)
     # Skip install and registration of template component
@@ -173,28 +155,9 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     ov_add_compiler_flags(/wd4305)
 endif()
 
-set(OV_TEMPLATE_TESTS_SRCS
-    ${CMAKE_CURRENT_SOURCE_DIR}/core_config.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/set_device_name.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/skip_tests_config.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/specific_properties_test.cpp
-)
-
-include(op_reference/sources.cmake)
-include(preprocessing/sources.cmake)
-include(shared_tests_instances/sources.cmake)
-include(subgraph_reference/sources.cmake)
-include(transformations/sources.cmake)
-
 ov_add_test_target(
         NAME ${TARGET_NAME}
-        SOURCES
-            ${OV_TEMPLATE_TESTS_SRCS}
-            ${OV_TEMPLATE_TESTS_OP_REFERENCE_SRCS}
-            ${OV_TEMPLATE_TESTS_PREPROCESSING_SRCS}
-            ${OV_TEMPLATE_TESTS_SHARED_INSTANCES_SRCS}
-            ${OV_TEMPLATE_TESTS_SUBGRAPH_REFERENCE_SRCS}
-            ${OV_TEMPLATE_TESTS_TRANSFORMATIONS_SRCS}
+        ROOT ${CMAKE_CURRENT_SOURCE_DIR}
         DEPENDENCIES
             openvino_template_plugin
         LINK_LIBRARIES
@@ -204,11 +167,10 @@ ov_add_test_target(
             "${OpenVINOTemplatePlugin_SOURCE_DIR}/include"
             "${CMAKE_CURRENT_SOURCE_DIR}/op_reference"
         DEFINES
-            IN_OV_COMPONENT
+            IN_OV_COMPONENT            
         ADD_CLANG_FORMAT
         LABELS
             OV UNIT TEMPLATE
-        CHECK_SOURCES_LISTED
 )
 
 find_package(OpenCV QUIET COMPONENTS core imgproc)

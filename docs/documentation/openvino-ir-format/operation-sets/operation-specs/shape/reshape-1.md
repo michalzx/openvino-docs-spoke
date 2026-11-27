@@ -1,5 +1,5 @@
 ---
-sidebar_position: 184
+sidebar_position: 183
 sidebar_label: "Reshape"
 description: "Learn about Reshape-1 - a shape manipulation operation, which can be performed on two required input tensors."
 ---

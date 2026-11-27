@@ -1,5 +1,5 @@
 ---
-sidebar_position: 235
+sidebar_position: 234
 sidebar_label: "Tanh"
 description: "Learn about Tanh-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

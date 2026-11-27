@@ -1,5 +1,5 @@
 ---
-sidebar_position: 221
+sidebar_position: 220
 sidebar_label: "SpaceToDepth"
 description: "Learn about SpaceToDepth-1 - a data movement operation, which can be performed on a single input tensor."
 ---

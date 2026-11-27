@@ -1,5 +1,5 @@
 ---
-sidebar_position: 211
+sidebar_position: 210
 sidebar_label: "Sign"
 description: "Learn about Sign-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

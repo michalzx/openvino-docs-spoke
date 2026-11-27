@@ -1,5 +1,5 @@
 ---
-sidebar_position: 244
+sidebar_position: 243
 sidebar_label: "VariadicSplit"
 description: "Learn about VariadicSplit-1 - a data movement operation, which can be performed on three required input tensors."
 ---

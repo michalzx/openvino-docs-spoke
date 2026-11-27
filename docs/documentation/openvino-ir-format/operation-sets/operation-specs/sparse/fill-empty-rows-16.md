@@ -1,5 +1,5 @@
 ---
-sidebar_position: 222
+sidebar_position: 221
 sidebar_label: "SparseFillEmptyRows"
 description: "Learn about SparseFillEmptyRows-16 - a sparse operation, which can be performed on four required input tensors."
 ---

@@ -12,13 +12,13 @@ accuracy and higher performance, and better results than post-training quantizat
 enables you to set the minimum acceptable accuracy value for your optimized model, determining
 the optimization efficiency.
 
-With a few lines of code, you can apply NNCF compression to a PyTorch training
+With a few lines of code, you can apply NNCF compression to a PyTorch or TensorFlow training
 script. Once the model is optimized, you may convert it to the
 [OpenVINO IR format](../../../documentation/openvino-ir-format/index.md), getting even better
 inference results with OpenVINO Runtime. To optimize your model, you will need:
 
-- A PyTorch floating-point model.
-- A training pipeline set up in the PyTorch framework.
+- A PyTorch or TensorFlow floating-point model.
+- A training pipeline set up in the original framework (PyTorch or TensorFlow).
 - Training and validation datasets.
 - A [JSON configuration file](https://github.com/openvinotoolkit/nncf/blob/develop/docs/ConfigFile.md)
   specifying which compression methods to use.
@@ -41,8 +41,20 @@ quantization errors part of the overall training loss and tries to minimize thei
 
 To learn more, see:
 
-- guide on quantization for [PyTorch](quantization-aware-training.md).
+- guide on quantization for [PyTorch and TensorFlow](quantization-aware-training.md).
 - Jupyter notebook on [Quantization Aware Training with NNCF and PyTorch](https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/pytorch-quantization-aware-training).
+- Jupyter notebook on [Quantization Aware Training with NNCF and TensorFlow](https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/tensorflow-quantization-aware-training).
+
+### Filter pruning
+
+During fine-tuning, the importance criterion is used to search for redundant convolutional layer
+filters that don't significantly contribute to the model's output. After fine-tuning, these
+filters are removed from the model.
+
+For more information, see:
+
+- How to use [Filter Pruning](filter-pruning.md).
+- Technical details of [Filter Pruning](https://github.com/openvinotoolkit/nncf/blob/develop/docs/usage/training_time_compression/other_algorithms/Pruning.md).
 
 ### Experimental methods
 

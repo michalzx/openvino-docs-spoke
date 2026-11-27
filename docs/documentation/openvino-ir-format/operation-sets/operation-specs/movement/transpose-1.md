@@ -1,5 +1,5 @@
 ---
-sidebar_position: 241
+sidebar_position: 240
 sidebar_label: "Transpose"
 description: "Learn about Transpose-1 - a data movement operation, which can be performed on two required input tensors."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 194
+sidebar_position: 193
 sidebar_label: "ROIPooling"
 description: "Learn about ROIPooling-1 - an object detection operation, which can be performed on two required input tensors."
 ---

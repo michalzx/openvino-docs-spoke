@@ -1,5 +1,5 @@
 ---
-sidebar_position: 193
+sidebar_position: 192
 sidebar_label: "ROIAlignRotated"
 description: "Learn about ROIAlignRotated-15 - an object detection operation, which can be performed on three required input tensors."
 ---

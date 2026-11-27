@@ -1,5 +1,5 @@
 ---
-sidebar_position: 187
+sidebar_position: 186
 sidebar_label: "ReverseSequence"
 description: "Learn about ReverseSequence-1 - a data movement operation, which can be performed on two required input tensors."
 ---

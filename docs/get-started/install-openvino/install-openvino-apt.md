@@ -49,19 +49,19 @@ Before installing OpenVINO, see the
 2. Add the repository via the following command:
    
    <Tabs>
-     <TabItem value="ubuntu-22" label="Ubuntu 22">
-     ```bash
-     echo "deb https://apt.repos.intel.com/openvino ubuntu22 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
-     ```
-     </TabItem>
      <TabItem value="ubuntu-24" label="Ubuntu 24">
      ```bash
      echo "deb https://apt.repos.intel.com/openvino ubuntu24 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
      ```
      </TabItem>
-     <TabItem value="ubuntu-26" label="Ubuntu 26">
+     <TabItem value="ubuntu-22" label="Ubuntu 22">
      ```bash
-     echo "deb https://apt.repos.intel.com/openvino ubuntu26 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
+     echo "deb https://apt.repos.intel.com/openvino ubuntu22 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
+     ```
+     </TabItem>
+     <TabItem value="ubuntu-20" label="Ubuntu 20">
+     ```bash
+     echo "deb https://apt.repos.intel.com/openvino ubuntu20 main" | sudo tee /etc/apt/sources.list.d/intel-openvino.list
      ```
      </TabItem>
    </Tabs>
@@ -103,7 +103,7 @@ Before installing OpenVINO, see the
      For example:
      
      ```bash
-     sudo apt install openvino-2026.4.1
+     sudo apt install openvino-2026.0.0
      ```
   </TabItem>
 </Tabs>
@@ -167,7 +167,7 @@ To uninstall OpenVINO Runtime via APT, run the following command based on your n
   For example:
 
   ```bash
-  sudo apt autoremove openvino-2026.4.1
+  sudo apt autoremove openvino-2026.0.0
   ```
   </TabItem>
 </Tabs>

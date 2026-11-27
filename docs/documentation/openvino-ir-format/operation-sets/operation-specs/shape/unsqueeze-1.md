@@ -1,5 +1,5 @@
 ---
-sidebar_position: 243
+sidebar_position: 242
 sidebar_label: "Unsqueeze"
 description: "Learn about Unsqueeze-1 - a shape manipulation operation, which can be performed on two required input tensors."
 ---

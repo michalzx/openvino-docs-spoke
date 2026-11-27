@@ -1,5 +1,5 @@
 ---
-sidebar_position: 228
+sidebar_position: 227
 sidebar_label: "Short Time Fourier Transformation for real-valued input (STFT)"
 description: "Learn about STFT-15 - a signal processing operation"
 ---

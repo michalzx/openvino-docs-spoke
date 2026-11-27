@@ -1,5 +1,5 @@
 ---
-sidebar_position: 242
+sidebar_position: 241
 sidebar_label: "Unique"
 description: "Learn about Unique-10 - a data movement operation, which can be performed on one required and one optional input tensor."
 ---

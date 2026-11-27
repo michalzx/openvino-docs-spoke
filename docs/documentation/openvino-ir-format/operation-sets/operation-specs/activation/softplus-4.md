@@ -1,5 +1,5 @@
 ---
-sidebar_position: 218
+sidebar_position: 217
 sidebar_label: "SoftPlus"
 description: "Learn about SoftPlus-4 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

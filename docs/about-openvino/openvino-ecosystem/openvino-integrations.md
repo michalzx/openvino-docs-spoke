@@ -28,7 +28,7 @@ Benefits:
 </div>
 <div style={{flex: '1 1 300px'}}>
 
-- [Run inference with HuggingFace and Optimum Intel](pathname:///openvino/docs/openvino-workflow-generative/inference-with-optimum-intel/)
+- [Run inference with HuggingFace and Optimum Intel](../../openvino-workflow-generative/inference-with-optimum-intel.md)
 - [A notebook example: llm-chatbot](https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/llm-chatbot)
 - [Hugging Face Inference documentation](https://huggingface.co/docs/optimum/main/intel/openvino/inference)
 - [Hugging Face Compression documentation](https://huggingface.co/docs/optimum/main/intel/openvino/optimization)
@@ -90,29 +90,6 @@ sess.set_providers([`OpenVINOExecutionProvider`], [{device_type` : device}])
 
 <!-- = 3 ======================================================================================== -->
 
-**OpenVINO Backend for Windows ML**
-
-<hr style={{marginTop: '-12px!important', borderTop: '1px solid #383838'}}/>
-
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem'}}>
-<div style={{flex: '1 1 300px'}}>
-
-Windows ML is a unified, high-performance local AI inferencing framework for Windows,
-using ONNX Runtime with Windows-managed, up-to-date execution providers.  
-Benefits:  
-- Leverages Windows-managed execution providers for seamless, updated runtime support.
-
-</div>
-<div style={{flex: '1 1 300px'}}>
-
-- [Windows ML overview](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- [Samples for Microsoft AI Foundry](https://github.com/intel/Samples-for-Microsoft-AI-Foundry)
-
-</div>
-</div>
-
-<!-- = 4 ======================================================================================== -->
-
 **Torch.compile with OpenVINO**
 
 <hr style={{marginTop: '-12px!important', borderTop: '1px solid #383838'}}/>
@@ -147,7 +124,7 @@ model = torch.compile(model, backend='openvino')
 
 </details>
 
-<!-- = 5 ======================================================================================== -->
+<!-- = 4 ======================================================================================== -->
 
 **OpenVINO LLMs with LlamaIndex**
 
@@ -164,7 +141,7 @@ Benefits:
 </div>
 <div style={{flex: '1 1 300px'}}>
 
-- [LLM inference with Optimum-intel](pathname:///openvino/docs/openvino-workflow-generative/inference-with-optimum-intel/)
+- [LLM inference with Optimum-intel](../../openvino-workflow-generative/inference-with-optimum-intel.md)
 - [A notebook example: llm-agent-rag](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/notebooks/llm-agent-react/llm-agent-rag-llamaindex.ipynb)
 - [Inference documentation](https://docs.llamaindex.ai/en/stable/examples/llm/openvino/)
 - [Rerank documentation](https://docs.llamaindex.ai/en/stable/examples/node_postprocessor/openvino_rerank/)
@@ -198,7 +175,7 @@ ov_llm = OpenVINOLLM(
 
 </details>
 
-<!-- = 6 ======================================================================================== -->
+<!-- = 5 ======================================================================================== -->
 
 **OpenVINO Backend for ExecuTorch**
 
@@ -231,7 +208,7 @@ python aot_optimize_and_infer.py --export --suite timm --model vgg16 --input_sha
 
 </details>
 
-<!-- = 7 ======================================================================================== -->
+<!-- = 6 ======================================================================================== -->
 
 **OpenVINO Integration for LangChain**
 
@@ -273,7 +250,7 @@ print(chain.invoke({"question": question}))
 
 </details>
 
-<!-- = 8 ======================================================================================== -->
+<!-- = 7 ======================================================================================== -->
 
 **Intel® Geti™**
 
@@ -296,7 +273,7 @@ Benefits:
 </div>
 </div>
 
-<!-- = 9 ======================================================================================== -->
+<!-- = 8 ======================================================================================== -->
 
 **AI Playground™**
 
@@ -323,7 +300,7 @@ Benefits:
 </div>
 </div>
 
-<!-- = 10 ======================================================================================== -->
+<!-- = 9 ======================================================================================== -->
 
 **Intel® AI Assistant Builder**
 

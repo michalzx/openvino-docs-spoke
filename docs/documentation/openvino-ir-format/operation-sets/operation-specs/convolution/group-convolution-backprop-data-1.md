@@ -1,5 +1,5 @@
 ---
-sidebar_position: 93
+sidebar_position: 92
 sidebar_label: "GroupConvolutionBackpropData"
 description: "Learn about GroupConvolutionBackpropData-1 - a 1D, 2D or 3D convolution operation, which can be performed on input and kernel tensors in OpenVINO."
 ---

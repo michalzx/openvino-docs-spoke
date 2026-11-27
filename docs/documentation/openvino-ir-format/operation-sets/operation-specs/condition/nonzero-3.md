@@ -1,5 +1,5 @@
 ---
-sidebar_position: 148
+sidebar_position: 147
 sidebar_label: "NonZero"
 description: "Learn about NonZero-3 - an element-wise, condition operation, which can be performed on a single tensor in OpenVINO."
 ---

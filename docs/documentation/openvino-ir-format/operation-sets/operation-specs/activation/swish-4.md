@@ -1,5 +1,5 @@
 ---
-sidebar_position: 233
+sidebar_position: 232
 sidebar_label: "Swish"
 description: "Learn about Swish-4 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 150
+sidebar_position: 149
 sidebar_label: "NotEqual"
 description: "Learn about LessEqual-1 - an element-wise, comparison operation, which can be performed on two given tensors in OpenVINO."
 ---

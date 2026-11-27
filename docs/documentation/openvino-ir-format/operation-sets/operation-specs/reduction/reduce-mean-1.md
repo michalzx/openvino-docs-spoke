@@ -1,5 +1,5 @@
 ---
-sidebar_position: 178
+sidebar_position: 177
 sidebar_label: "ReduceMean"
 description: "Learn about ReduceMean-1 - a reduction operation, which can be performed on two required input tensors."
 ---

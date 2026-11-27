@@ -1,5 +1,5 @@
 ---
-sidebar_position: 136
+sidebar_position: 135
 sidebar_label: "Mod"
 description: "Learn about Mod-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

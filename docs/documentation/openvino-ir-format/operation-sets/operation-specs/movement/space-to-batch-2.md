@@ -1,5 +1,5 @@
 ---
-sidebar_position: 220
+sidebar_position: 219
 sidebar_label: "SpaceToBatch"
 description: "Learn about SpaceToBatch-2 - a data movement operation, which can be performed on four required input tensors."
 ---

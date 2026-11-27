@@ -1,5 +1,5 @@
 ---
-sidebar_position: 204
+sidebar_position: 203
 sidebar_label: "SegmentMax"
 description: "Learn about SegmentMax-16 - an arithmetic operation which computes the maximum values along segments of a tensor."
 ---

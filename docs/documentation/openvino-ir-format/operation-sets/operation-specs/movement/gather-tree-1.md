@@ -1,5 +1,5 @@
 ---
-sidebar_position: 81
+sidebar_position: 80
 sidebar_label: "GatherTree"
 description: "Learn about GatherTree-1 - a data movement operation, which can be performed on four required input tensors."
 ---

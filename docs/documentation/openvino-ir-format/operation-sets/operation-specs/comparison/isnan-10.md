@@ -1,5 +1,5 @@
 ---
-sidebar_position: 112
+sidebar_position: 111
 sidebar_label: "IsNaN"
 description: "Learn about IsNaN-10 - an element-wise, comparison operation, which can be performed on a single tensor in OpenVINO."
 ---

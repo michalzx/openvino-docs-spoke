@@ -1,5 +1,5 @@
 ---
-sidebar_position: 163
+sidebar_position: 162
 sidebar_label: "PriorBox"
 description: "Learn about PriorBox-8 - an object detection operation, which can be performed on two required input tensors."
 ---

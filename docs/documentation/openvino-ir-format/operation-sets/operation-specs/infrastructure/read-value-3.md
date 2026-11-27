@@ -1,5 +1,5 @@
 ---
-sidebar_position: 170
+sidebar_position: 169
 sidebar_label: "ReadValue"
 description: "Learn about ReadValue-3 - an infrastructure operation, which can be performed on a single input tensor to return the value of variable_id."
 ---

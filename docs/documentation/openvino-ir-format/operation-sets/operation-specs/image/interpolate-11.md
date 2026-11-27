@@ -1,5 +1,5 @@
 ---
-sidebar_position: 108
+sidebar_position: 107
 sidebar_label: "Interpolate"
 description: "Learn about Interpolate-11 - an image processing operation, which can be performed on two required and one optional tensor."
 ---

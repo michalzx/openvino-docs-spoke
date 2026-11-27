@@ -1,5 +1,5 @@
 ---
-sidebar_position: 224
+sidebar_position: 223
 sidebar_label: "Sqrt"
 description: "Learn about Sqrt-1 - an element-wise, arithmetic operation, which can be performed on a single tensor in OpenVINO."
 ---

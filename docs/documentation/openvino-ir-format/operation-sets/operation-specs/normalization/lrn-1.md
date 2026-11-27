@@ -1,5 +1,5 @@
 ---
-sidebar_position: 113
+sidebar_position: 112
 sidebar_label: "LRN"
 description: "Learn about LRN-1 - a normalization operation, which can be performed on two required input tensors."
 ---

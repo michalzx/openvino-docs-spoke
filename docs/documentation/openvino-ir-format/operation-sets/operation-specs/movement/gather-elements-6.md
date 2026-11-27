@@ -1,5 +1,5 @@
 ---
-sidebar_position: 85
+sidebar_position: 84
 sidebar_label: "GatherElements"
 description: "Learn about GatherElements-6 - a data movement operation, which can be performed on two required input tensors."
 ---

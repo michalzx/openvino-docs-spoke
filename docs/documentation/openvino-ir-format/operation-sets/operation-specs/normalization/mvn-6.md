@@ -1,5 +1,5 @@
 ---
-sidebar_position: 126
+sidebar_position: 125
 sidebar_label: "MVN"
 description: "Learn about MVN-6 - a normalization operation, which can be performed on two required input tensors."
 ---

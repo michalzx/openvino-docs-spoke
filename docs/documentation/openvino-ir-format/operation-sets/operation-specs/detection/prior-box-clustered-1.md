@@ -1,5 +1,5 @@
 ---
-sidebar_position: 161
+sidebar_position: 160
 sidebar_label: "PriorBoxClustered"
 description: "Learn about PriorBoxClustered-1 - an object detection operation, which can be performed on two 1D input tensors."
 ---

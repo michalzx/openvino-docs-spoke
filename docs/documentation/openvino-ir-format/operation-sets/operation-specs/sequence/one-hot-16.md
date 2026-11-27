@@ -1,5 +1,5 @@
 ---
-sidebar_position: 154
+sidebar_position: 153
 sidebar_label: "OneHot"
 description: "Learn about OneHot-16 - a sequence processing operation, which can be performed on four required input tensors."
 ---

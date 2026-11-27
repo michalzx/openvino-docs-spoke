@@ -1,5 +1,5 @@
 ---
-sidebar_position: 173
+sidebar_position: 172
 sidebar_label: "ReduceL1"
 description: "Learn about ReduceL1-4 - a reduction operation, which can be performed on two required input tensors."
 ---

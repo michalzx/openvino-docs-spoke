@@ -1,5 +1,5 @@
 ---
-sidebar_position: 89
+sidebar_position: 88
 sidebar_label: "GELU"
 description: "Learn about Gelu-7 - an element-wise, activation operation, which can be performed on a single tensor in OpenVINO."
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 95
+sidebar_position: 94
 sidebar_label: "GroupNormalization"
 description: "Learn about GroupNormalization-12 - a normalization operation, which can be performed on three required input tensors."
 ---

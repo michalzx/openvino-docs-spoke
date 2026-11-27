@@ -78,7 +78,7 @@ yum list 'openvino*'
   For example:
 
   ```bash
-  sudo yum install openvino-2026.4.1
+  sudo yum install openvino-2026.0.0
   ```
   </TabItem>
 </Tabs>
@@ -135,7 +135,7 @@ To uninstall OpenVINO Runtime via YUM, run the following command based on your n
   For example:
 
   ```bash
-  sudo yum autoremove openvino-2026.4.1
+  sudo yum autoremove openvino-2026.0.0
   ```
   </TabItem>
 </Tabs>

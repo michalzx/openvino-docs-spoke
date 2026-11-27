@@ -1,5 +1,5 @@
 ---
-sidebar_position: 139
+sidebar_position: 138
 sidebar_label: "Multinomial"
 description: "Learn about Multinomial-13 - a generation operation, that creates a sequence of indices of classes sampled from the multinomial distribution."
 ---

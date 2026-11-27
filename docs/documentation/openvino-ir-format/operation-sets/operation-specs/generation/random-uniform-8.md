@@ -1,5 +1,5 @@
 ---
-sidebar_position: 166
+sidebar_position: 165
 sidebar_label: "RandomUniform"
 description: "Learn about RandomUniform-8 - a generation operation, which can be performed on three required input tensors."
 ---
