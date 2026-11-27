@@ -37,6 +37,6 @@ or start a GitHub
 
 ## Additional Resources
 
-- [OpenVINO™ Notebooks - Github Repository README](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/README.md)
+- [OpenVINO™ Notebooks - Github Repository](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/README.md)
 - [Binder documentation](https://mybinder.readthedocs.io/en/latest/)
 - [Google Colab](https://colab.research.google.com/)

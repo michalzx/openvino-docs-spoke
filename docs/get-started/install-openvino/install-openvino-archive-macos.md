@@ -40,15 +40,15 @@ Before installing OpenVINO, see the
    ```bash
    cd <user_home>/Downloads
    ```
-4. Download the [OpenVINO Runtime archive file for macOS](https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/macos/),
+4. Download the [OpenVINO Runtime archive file for macOS](https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.2.1/macos/),
    extract the files, rename the extracted folder and move it to the desired path:
    
    <Tabs>
      <TabItem value="arm-64" label="ARM, 64-bit">
      ```bash
-     curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/macos/openvino_toolkit_macos_12_6_2026.4.1.22982.07f9c262b05_arm64.tgz --output openvino_2026.4.1.tgz
-     tar -xf openvino_2026.4.1.tgz
-     sudo mv openvino_toolkit_macos_12_6_2026.4.1.22982.07f9c262b05_arm64 /opt/intel/openvino_2026.4.1
+     curl -L https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.2.1/macos/openvino_toolkit_macos_12_6_2026.2.1.21919.ede283a88e3_arm64.tgz --output openvino_2026.2.1.tgz
+     tar -xf openvino_2026.2.1.tgz
+     sudo mv openvino_toolkit_macos_12_6_2026.2.1.21919.ede283a88e3_arm64 /opt/intel/openvino_2026.2.1
      ```
      </TabItem>
    </Tabs>
@@ -58,16 +58,16 @@ Before installing OpenVINO, see the
    >
    > This step is required only when you decide to use Python API.
    
-   You can use the `requirements.txt` file from the `/opt/intel/openvino_2026.4.1/python` folder:
+   You can use the `requirements.txt` file from the `/opt/intel/openvino_2026.2.1/python` folder:
    
    ```bash
-   cd /opt/intel/openvino_2026.4.1
+   cd /opt/intel/openvino_2026.2.1
    python3 -m pip install -r ./python/requirements.txt
    ```
 6. For simplicity, it is useful to create a symbolic link as below:
    
    ```bash
-   sudo ln -s /opt/intel/openvino_2026.4.1 /opt/intel/openvino_2026
+   sudo ln -s /opt/intel/openvino_2026.2.1 /opt/intel/openvino_2026
    ```
    
    > **Note:**

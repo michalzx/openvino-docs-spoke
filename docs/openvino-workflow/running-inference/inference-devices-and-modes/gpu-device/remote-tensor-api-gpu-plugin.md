@@ -254,19 +254,6 @@ of the `ov::RemoteContext` sub-classes.
 object or request plugin to allocate specific device memory. There also provides C APIs to do the same things with C++ APIs.
 For more details, see the code snippets below:
 
-:::note
-In the C API, `ov_core_create_context()` and `ov_remote_context_create_tensor()` take property
-values as variadic arguments and only handle-type properties are read as raw pointers:
-`ov_property_key_intel_gpu_ocl_context`, `ov_property_key_intel_gpu_ocl_queue`,
-`ov_property_key_intel_gpu_va_device`, `ov_property_key_intel_gpu_mem_handle`, and,
-on Windows only, `ov_property_key_intel_gpu_dev_object_handle` (an `ID3D11Resource*`).
-Every other value is read with `va_arg(..., char*)` and must be passed as a null-terminated
-string, including numeric ones such as `ov_property_key_intel_gpu_va_plane`,
-`ov_property_key_intel_gpu_dev_object_handle` on Linux (a `VASurfaceID`),
-`ov_property_key_intel_gpu_ocl_context_device_id`, and `ov_property_key_intel_gpu_tile_id`.
-Passing such a value as an integer is undefined behavior.
-:::
-
 <Tabs>
   <TabItem value="wrap-native-handles" label="Wrap native handles/C++">
   <Tabs>
@@ -274,33 +261,6 @@ Passing such a value as an integer is undefined behavior.
     ```cpp
         void* shared_buffer = allocate_usm_buffer(input_size);
         auto remote_tensor = gpu_context.create_tensor(in_element_type, in_shape, shared_buffer);
-    ```
-    </TabItem>
-    <TabItem value="cpu-pointer" label="CPU pointer">
-    Use this overload when your application owns a CPU virtual address, for example memory
-    allocated with `ov::util::aligned_alloc` or memory mapped from a file. On the OpenCL
-    backend, the pointer address and allocation size must be aligned to
-    `ov::intel_gpu::cacheline_size`. The memory must remain valid for the whole lifetime of
-    the created remote tensor.
-
-    ```cpp
-        // Allocation part - must be done with alignment(for OCL backend) - align the address to cache line size
-        // and the allocation size must be a multiple of cache line size.
-        // In case of size of tensor lower than cache line size, allocate at least one cache line size 
-        // and use ov::intel_gpu::VirtualAddressMemory(cpu_pointer, allocated_size)
-        size_t size = input_size * in_element_type.size();
-        const std::string target_device = "GPU";
-        const uint32_t cacheline_size = core.get_property(target_device, ov::intel_gpu::cacheline_size);
-        size = ov::util::align_size_up(size, cacheline_size); // ensure OCL runtime compatibility
-        void* cpu_pointer = ov::util::aligned_alloc(size, cacheline_size);
-        // end of Allocation part
-        {
-            // real wrapping cpu pointer to remote tensor
-            auto remote_tensor = gpu_context.create_tensor(in_element_type,
-                                                           in_shape,
-                                                           ov::intel_gpu::VirtualAddressMemory(cpu_pointer, size));
-        }
-        ov::util::aligned_free(cpu_pointer);
     ```
     </TabItem>
     <TabItem value="cl-mem" label="cl_mem">
@@ -319,37 +279,6 @@ Passing such a value as an integer is undefined behavior.
     ```cpp
         cl::Image2D shared_buffer = allocate_image(input_size);
         auto remote_tensor = gpu_context.create_tensor(in_element_type, in_shape, shared_buffer);
-    ```
-    </TabItem>
-    <TabItem value="external-shared-handle" label="external shared handle">
-    Use this overload when your application already owns an OS-level shared memory handle
-    (for example, DX12 NT handle on Windows or DMA-BUF file descriptor on Linux).
-
-    ```cpp
-        auto shared_handle = get_shared_handle();
-        auto remote_tensor = gpu_context.create_tensor(in_element_type,
-                                                       in_shape,
-                                                       shared_handle);
-    ```
-
-    The `shape` and `element type` must describe the same memory layout as the external buffer.
-    The handle must remain valid for the whole lifetime of the created remote tensor.
-    </TabItem>
-    <TabItem value="file" label="file">
-    Use this overload to wrap tensor data stored in a file. The access mode is declared in the
-    descriptor: `AccessMode::READ` maps the file read-only and may only be used as an inference
-    input, while `AccessMode::READ_WRITE` requires a writable file, may be used as an inference
-    output, and makes changes done through the tensor visible in the file. The plugin keeps the
-    mapping alive for the whole lifetime of the created remote tensor, so the file must not
-    otherwise be modified until the tensor is destroyed.
-
-    ```cpp
-        // The plugin memory-maps the file and keeps the mapping alive for the tensor lifetime,
-        // so the file must not be modified until the returned tensor is destroyed.
-        ov::intel_gpu::FileDescriptor file_descriptor{"input.bin",
-                                                      /*offset_in_bytes=*/0,
-                                                      ov::intel_gpu::AccessMode::READ};
-        auto remote_tensor = gpu_context.create_tensor(in_element_type, in_shape, file_descriptor);
     ```
     </TabItem>
     <TabItem value="biplanar-nv12-surface" label="biplanar NV12 surface">
@@ -1109,11 +1038,6 @@ This example uses the OpenCL context obtained from a compiled model object.
       //     ...
       //wrap decoder output into RemoteBlobs and set it as inference input
 
-      // the C API reads every non-handle property value with va_arg(..., char*),
-      // so numeric values such as the VASurfaceID and the plane index must be decimal strings
-      char surface_id[21];
-      snprintf(surface_id, sizeof(surface_id), "%u", (unsigned int)va_surface);
-
       ov_tensor_t* remote_tensor_y = NULL;
       ov_tensor_t* remote_tensor_uv = NULL;
       ov_remote_context_create_tensor(shared_va_context,
@@ -1124,9 +1048,9 @@ This example uses the OpenCL context obtained from a compiled model object.
                                       ov_property_key_intel_gpu_shared_mem_type,
                                       "VA_SURFACE",
                                       ov_property_key_intel_gpu_dev_object_handle,
-                                      surface_id,
+                                      va_surface,
                                       ov_property_key_intel_gpu_va_plane,
-                                      "0");
+                                      0);
       ov_remote_context_create_tensor(shared_va_context,
                                       U8,
                                       shape_uv,
@@ -1135,9 +1059,9 @@ This example uses the OpenCL context obtained from a compiled model object.
                                       ov_property_key_intel_gpu_shared_mem_type,
                                       "VA_SURFACE",
                                       ov_property_key_intel_gpu_dev_object_handle,
-                                      surface_id,
+                                      va_surface,
                                       ov_property_key_intel_gpu_va_plane,
-                                      "1");
+                                      1);
 
       ov_compiled_model_create_infer_request(compiled_model, &infer_request);
       ov_infer_request_set_tensor(infer_request, input_name_0, remote_tensor_y);

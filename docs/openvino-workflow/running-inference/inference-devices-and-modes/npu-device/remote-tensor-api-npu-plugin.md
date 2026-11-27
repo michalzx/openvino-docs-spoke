@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 sidebar_label: "Remote Tensor API of NPU Plugin"
-description: "The Remote Tensor API of NPU plugin in OpenVINO™ supports interoperability with existing native APIs, such as NT handle, or DMA-BUF file descriptor, and provides mechanisms for mapping files into memory for efficient data access."
+description: "The Remote Tensor API of NPU plugin in OpenVINO™ supports interoperability with existing native APIs, such as NT handle, or DMA-BUF System Heap, and provides mechanisms for mapping files into memory for efficient data access."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 The NPU plugin supports memory sharing between OpenVINO and native APIs such as OpenCL, Vulkan, or DirectX 12.
 It implements the `ov::RemoteContext` and `ov::RemoteTensor` interfaces, providing mechanisms for efficient memory sharing.
-On Windows, the plugin exports an NT handle; on Linux, it uses a DMA-BUF file descriptor. You can share this memory by
+On Windows, the plugin exports an NT handle; on Linux, it uses a DMA-BUF System Heap. You can share this memory by
 passing the pointer as the `shared_buffer` member to the `remote_tensor(..., shared_buffer)` create function.
 Another option is to import memory by mapping a file into memory or by using a CPU virtual address allocation. These methods
 help avoid memory copy overhead when plugging OpenVINO inference into an existing NPU pipeline.
@@ -83,11 +83,11 @@ For more details, see the code snippets below:
             auto remote_tensor = npu_context.create_tensor(in_element_type, in_shape, shared_buffer, memory_type);
     ```
     </TabItem>
-    <TabItem value="dma-buf" label="DMA-BUF file descriptor">
+    <TabItem value="dma-buf" label="DMA-BUF System Heap file descriptor">
     ```cpp
-            int dma_buf_fd = 0;
+            int32_t fd_heap = 0;  // create the DMA-BUF System Heap file descriptor
             ov::intel_npu::MemType memory_type = ov::intel_npu::MemType::SHARED_BUF;
-            auto remote_tensor = npu_context.create_tensor(in_element_type, in_shape, dma_buf_fd, memory_type);
+            auto remote_tensor = npu_context.create_tensor(in_element_type, in_shape, fd_heap, memory_type);
     ```
     </TabItem>
   </Tabs>
@@ -126,9 +126,15 @@ Both the allocation pointer and its size must be aligned to the standard page si
 **2. Allocation Lifetime (Critical)**
 The allocation must remain valid **until ALL** of the following have occurred:
 
-- All inference requests using this remote tensor have completed execution, **AND**
-- All inference requests using this remote tensor have been destroyed, **AND**
-- The remote tensor has been destroyed
+> **Conversion warning:** RST parser message; original RST follows.
+
+```rst
+/home/michalx/openvino-versions/ov-2026.2/docs/articles_en/openvino-workflow/running-inference/inference-devices-and-modes/npu-device/remote-tensor-api-npu-plugin.rst:140: (ERROR/3) Unexpected indentation.
+```
+
+> - All inference requests using this remote tensor have completed execution, **AND**
+> - All inference requests using this remote tensor have been destroyed, **AND**
+> - The remote tensor has been destroyed
 
 Failure to maintain the allocation for the entire lifecycle will result in undefined behavior and potential crashes.
 :::

@@ -1,6 +1,5 @@
 ---
-sidebar_position: 7
-sidebar_label: "ABOUT OPENVINO"
+sidebar_label: "About OpenVINO"
 ---
 
 # About OpenVINO

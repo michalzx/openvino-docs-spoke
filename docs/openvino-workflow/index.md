@@ -1,6 +1,5 @@
 ---
-sidebar_position: 3
-sidebar_label: "HOW TO USE - CONVENTIONAL AI WORKFLOW"
+sidebar_label: "Conventional AI Workflow"
 description: "OpenVINO toolkit workflow usually involves preparation, optimization, and compression of models, running inference and deploying deep learning applications."
 ---
 

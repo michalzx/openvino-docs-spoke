@@ -17,6 +17,11 @@ for more streamlined resource management.
 
 NPU Plugin is now available through all relevant OpenVINO distribution channels.
 
+**Supported Platforms:**  
+Host: Intel® Core™ Ultra series  
+NPU device: NPU 3720  
+OS: Ubuntu\* 22.04 64-bit (with Linux kernel 6.6+), MS Windows\* 11 64-bit (22H2, 23H2)
+
 NPU Plugin needs an NPU Driver to be installed on the system to execute a model.
 Follow the instructions below to install the latest NPU drivers:
 
@@ -150,8 +155,6 @@ The NPU device is currently supported by AUTO inference modes
   ov::range_for_streams
   ov::num_streams
   ov::execution_devices
-  ov::runtime_requirements
-  ov::compatibility_check
   ov::device::architecture
   ov::device::capabilities
   ov::device::full_name
@@ -349,62 +352,9 @@ compiled_model.set_property(ov::cache_encryption_callbacks(ov::EncryptionCallbac
 compiled_model.export_model(custom_encrypted_blob_stream);
 ```
 
-**ov::runtime\_requirements**
-
-This property returns a plugin-specific requirements string from a compiled model.
-
-```text
-auto requirements = compiled_model.get_property(ov::runtime_requirements);
-```
-
-:::note
-Particular models might not support the `ov::runtime_requirements` property. For example,
-models compiled with a driver (compiler-in-driver) that does not support Level Zero
-version 1.16, or models compiled with `ENABLE_WEIGHTLESS=true`, which is only a
-preview feature for now. Before reading the property, the application is recommended
-to check whether it is present in the list of supported properties for that model.
-Reading an unsupported property will throw.
-:::
-
-**ov::compatibility\_check**
-
-This property can be queried with a requirements string to check whether
-the described model is compatible with the current runtime.
-
-```text
-auto compat = core.get_property("NPU", ov::compatibility_check, {{ov::runtime_requirements.name(), requirements}});
-```
-
-
-## Dynamic Shapes {#npu-dynamic-shapes}
-
-Dynamic shape support on NPU is a preview (experimental) feature. The general description of what dynamic
-shapes are and how they are used can be found in the
-[dynamic shapes guide](../../model-input-output/dynamic-shapes/index.md).
-
-Dynamic shapes are supported starting from the NPU40XX (Lunar Lake generation) platform and require
-[Windows NPU driver 32.0.100.4621](https://www.intel.com/content/www/us/en/download/794734/914683/intel-npu-driver-windows.html)
-or [Linux NPU driver 1.30](https://github.com/intel/linux-npu-driver/releases#release-v1.30.0) (or newer).
-Only bounded dynamic shapes are supported, which means each dynamic dimension must specify an upper bound,
-for example `ov::Dimension(1, 512)`.
-
-Dynamic shapes are supported only with the `Compiler-In-Plugin` compiler type; the `Compiler-In-Driver`
-path does not support dynamic shapes. See the `ov::intel_npu::compiler_type` property description above for
-details on selecting the compiler type. The driver versions listed above are required because dynamic shape
-support depends on the driver's support for IO strides, which is available only starting from those versions.
-
-:::note
-As a preview feature, dynamic shape support currently has the following limitations:
-
-- Support is limited to vision models and has been validated on super resolution models (e.g., ESPCN).
-- Only bounded dynamic shapes are supported at this time. Full dynamic shape support, including
-  unbounded shapes and broader model coverage, is planned for future releases.
-:::
-
 ## Limitations
 
-- Dynamic shape support is a preview feature. See the [Dynamic Shapes](#npu-dynamic-shapes) section
-  for supported platforms, drivers, and constraints.
+- Currently, only models with static shapes are supported on NPU.
 
 **Import/Export:**
 

@@ -66,7 +66,7 @@ from torchvision.models import resnet50, ResNet50_Weights
 import requests, PIL, io, torch
 
 # Get a picture of a cat from the web:
-img = PIL.Image.open(io.BytesIO(requests.get("https://placekittens.com/200/300").content))
+img = PIL.Image.open(io.BytesIO(requests.get("https://placekitten.com/200/300").content))
 
 # Torchvision model and input data preparation from https://pytorch.org/vision/stable/models.html
 
