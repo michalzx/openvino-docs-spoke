@@ -17,6 +17,11 @@ for more streamlined resource management.
 
 NPU Plugin is now available through all relevant OpenVINO distribution channels.
 
+**Supported Platforms:**  
+Host: Intel® Core™ Ultra series  
+NPU device: NPU 3720  
+OS: Ubuntu\* 22.04 64-bit (with Linux kernel 6.6+), MS Windows\* 11 64-bit (22H2, 23H2)
+
 NPU Plugin needs an NPU Driver to be installed on the system to execute a model.
 Follow the instructions below to install the latest NPU drivers:
 
@@ -133,6 +138,7 @@ The NPU device is currently supported by AUTO inference modes
   ov::intel_npu::turbo
   ov::intel_npu::platform
   ov::intel_npu::tiles
+  ov::intel_npu::max_tiles
   ov::intel_npu::bypass_umd_caching
   ov::intel_npu::defer_weights_load
   ov::intel_npu::run_inferences_sequentially
@@ -150,8 +156,6 @@ The NPU device is currently supported by AUTO inference modes
   ov::range_for_streams
   ov::num_streams
   ov::execution_devices
-  ov::runtime_requirements
-  ov::compatibility_check
   ov::device::architecture
   ov::device::capabilities
   ov::device::full_name
@@ -164,12 +168,6 @@ The NPU device is currently supported by AUTO inference modes
   ov::intel_npu::device_total_mem_size
   ov::intel_npu::driver_version
   ov::intel_npu::compiler_version
-  ov::intel_npu::max_tiles
-  ```
-  </TabItem>
-  <TabItem value="write-only-properties" label="Write-only properties">
-  ```text
-  ov::cache_encryption_callbacks
   ```
   </TabItem>
 </Tabs>
@@ -246,7 +244,7 @@ affect workload latency and compatibility issues with older NPU drivers
 
 For on-device compilation, the plugin queries the driver for the available number of tiles and sets `ov::intel_npu::max_tiles`.
 
-`ov::intel_npu::max_tiles` is a read-only property, and it will not be listed as supported in cases where no device is present.
+`ov::intel_npu::max_tiles` is a read-write property to allow users to set it during offline compilation.
 
 Note that `ov::intel_npu::max_tiles` represents the maximum number of tiles available,
 but the compiler may target a lower number of tiles depending on other properties.
@@ -289,122 +287,9 @@ Example: Setting `performance-hint-override=latency` through `ov::intel_npu::com
 to use all available resources for the given platform. If `ov::intel_npu::max_tiles` is not provided,
 the compiler falls back to a fixed lookup table embedded in the library to determine available resources, which might not be representative of all SKUs.
 
-**ov::cache\_encryption\_callbacks**
-
-Enables blob encryption and decryption using user-provided callbacks. This is a write-only property that accepts a struct with encryption and decryption callback functions.
-Can be used for both model caching and user requested export or import of compiled models (blobs) scenarios.
-
-:::note
-If user compiles a model using `Compiler-In-Driver`, currently there is no secure compilation available in driver until `32.0.100.4724` (inclusively) and an exception will be thrown
-for older drivers during compilation if encryption callbacks were set.
-:::
-
-Usage example:
-
-:::note
-Will set OV provided `codec_xor` utility encryption and decryption at plugin level, every compiled model created will inherit these callbacks if not changed explicitly.
-:::
-
-```text
-core.set_property("NPU", ov::cache_encryption_callbacks(ov::EncryptionCallbacks(ov::util::codec_xor, ov::util::codec_xor)));
-
-core.compile_model(ov_model, "NPU").export_model(encrypted_blob_stream);
-
-core.import_model(encrypted_blob_stream, "NPU");
-```
-
-:::note
-Also force decryption function by providing it as a property to `import_model` API
-:::
-
-```text
-core.import_model(encrypted_blob_stream, "NPU", {ov::cache_encryption_callbacks(ov::EncryptionCallbacks{nullptr, ov::util::codec_xor})});
-```
-
-:::note
-Force other encryption and decryption callbacks for compiled model below
-:::
-
-```text
-auto compile_model = core.compile_model(ov_model, "NPU", {ov::cache_encryption_callbacks(ov::EncryptionCallbacks{[](const std::string& str) {
-    auto custom_encryption = str;
-    // user encryption logic here...
-    return custom_encryption;
-}, nullptr})});
-
-compiled_model.export_model(custom_encrypted_blob_stream);
-```
-
-or
-
-```text
-auto compile_model = core.compile_model(ov_model, "NPU");
-
-compiled_model.set_property(ov::cache_encryption_callbacks(ov::EncryptionCallbacks{[](const std::string& str) {
-    auto custom_encryption = str;
-    // user encryption logic here...
-    return custom_encryption;
-}, nullptr}));
-
-compiled_model.export_model(custom_encrypted_blob_stream);
-```
-
-**ov::runtime\_requirements**
-
-This property returns a plugin-specific requirements string from a compiled model.
-
-```text
-auto requirements = compiled_model.get_property(ov::runtime_requirements);
-```
-
-:::note
-Particular models might not support the `ov::runtime_requirements` property. For example,
-models compiled with a driver (compiler-in-driver) that does not support Level Zero
-version 1.16, or models compiled with `ENABLE_WEIGHTLESS=true`, which is only a
-preview feature for now. Before reading the property, the application is recommended
-to check whether it is present in the list of supported properties for that model.
-Reading an unsupported property will throw.
-:::
-
-**ov::compatibility\_check**
-
-This property can be queried with a requirements string to check whether
-the described model is compatible with the current runtime.
-
-```text
-auto compat = core.get_property("NPU", ov::compatibility_check, {{ov::runtime_requirements.name(), requirements}});
-```
-
-
-## Dynamic Shapes {#npu-dynamic-shapes}
-
-Dynamic shape support on NPU is a preview (experimental) feature. The general description of what dynamic
-shapes are and how they are used can be found in the
-[dynamic shapes guide](../../model-input-output/dynamic-shapes/index.md).
-
-Dynamic shapes are supported starting from the NPU40XX (Lunar Lake generation) platform and require
-[Windows NPU driver 32.0.100.4621](https://www.intel.com/content/www/us/en/download/794734/914683/intel-npu-driver-windows.html)
-or [Linux NPU driver 1.30](https://github.com/intel/linux-npu-driver/releases#release-v1.30.0) (or newer).
-Only bounded dynamic shapes are supported, which means each dynamic dimension must specify an upper bound,
-for example `ov::Dimension(1, 512)`.
-
-Dynamic shapes are supported only with the `Compiler-In-Plugin` compiler type; the `Compiler-In-Driver`
-path does not support dynamic shapes. See the `ov::intel_npu::compiler_type` property description above for
-details on selecting the compiler type. The driver versions listed above are required because dynamic shape
-support depends on the driver's support for IO strides, which is available only starting from those versions.
-
-:::note
-As a preview feature, dynamic shape support currently has the following limitations:
-
-- Support is limited to vision models and has been validated on super resolution models (e.g., ESPCN).
-- Only bounded dynamic shapes are supported at this time. Full dynamic shape support, including
-  unbounded shapes and broader model coverage, is planned for future releases.
-:::
-
 ## Limitations
 
-- Dynamic shape support is a preview feature. See the [Dynamic Shapes](#npu-dynamic-shapes) section
-  for supported platforms, drivers, and constraints.
+- Currently, only models with static shapes are supported on NPU.
 
 **Import/Export:**
 

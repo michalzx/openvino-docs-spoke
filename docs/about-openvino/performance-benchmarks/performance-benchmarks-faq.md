@@ -54,26 +54,25 @@ network model and a link to more information on that model:
 | Model | Public Network | Task | Input Size |
 | --- | --- | --- | --- |
 | [DeepSeek-R1-Distill-Llama-8B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B) | DeepSeek, HF | Auto regressive language | 128K |
-| [Gemma-3n-e4b-it](https://huggingface.co/google/gemma-3n-E4B-it) | Hugginface | Multimodal, instruction tuned for low-resource use cases. | 32K |
-| [Gemma-4-e2b-it](https://huggingface.co/google/gemma-4-E2B-it) | Hugginface | Multimodal, instruction tuned for low-resource use cases. | 128K |
-| [Gemma-4-26b-a4b](https://huggingface.co/google/gemma-4-26B-A4B-it) | Hugginface | Multimodal MoE, instruction tuned with fast response time. | 256K |
+| [DeepSeek-R1-Distill-Qwen-1.5B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B) | DeepSeek, HF | Auto regressive language | 128K |
+| [Gemma-3-4B-it](https://huggingface.co/google/gemma-3-4b-it) | Hugginface | Text-To-Text Decoder-only | 128K |
 | [GPT-OSS-20B](https://huggingface.co/openai/gpt-oss-20b) | Hugginface | Reasoning, agentic and developer use cases. | 128K |
-| [Kokoro-82m](https://huggingface.co/hexgrad/Kokoro-82M) | Hexgrad | Lightweight text-to-speech open-weight model. Multi-lingual, including accents. | 128K |
+| [Llama-2-7b-chat](https://www.llama.com/) | Meta AI | Auto regressive language | 4K |
+| [Llama-3-8b](https://www.llama.com/) | Meta AI | Auto regressive language | 4K |
 | [Llama-3.2-3B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) | Meta AI | Auto regressive language | 128K |
 | [MiniCPM-v-2\_6](https://huggingface.co/openbmb/MiniCPM-V-2_6) | OpenBMB | Multimodal, image-text to text | 32K |
 | [Mistral-7B-Instruct-V0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) | Mistral AI | Auto regressive language | 32K |
 | [Phi4-mini-Instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) | Hugginface | Auto regressive language | 4096 |
-| [Qwen-3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Huggingface | Multimodal, Gated Delta Networks, Sparse MoE | 256K |
-| [Qwen-3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | Huggingface | Causal Language with Vision Encoder | 256K (up to 1M) |
+| [Qwen-2.5-VL-7B-instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-instruct) | Huggingface | Auto regressive language, Agentic | 128K |
+| [Qwen-3-8B](https://huggingface.co/Qwen/Qwen3-8B) | Huggingface | Auto regressive language | 32K |
 | [Stable-Diffusion-V1-5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) | Hugginface | Latent Diffusion Model | 77 |
-| [LTX-VIDEO](https://huggingface.co/Lightricks/LTX-Video) | Hugginface | DiT based video generation. Diffusion Transformer. | up to 300 |
+| [FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) | Hugginface | Latent Adversarial Diffusion Distillation Model | 256 |
 | [bert-base-cased](https://github.com/PaddlePaddle/PaddleNLP/tree/v2.1.1) | BERT | question / answer | 128 |
 | [Detectron-V2](https://huggingface.co/kalinkov/Detectron2_FasterRCNN_R50_FPN_InsectDetection/tree/main) | Detectron-V2 | object instance segmentation | 800x800 |
 | [mobilenet-v2](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/public/mobilenet-v2-pytorch) | Mobilenet V2 PyTorch | classification | 224x224 |
 | [resnet-50](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/public/resnet-50-tf) | ResNet-50\_v1\_ILSVRC-2012 | classification | 224x224 |
 | [ssd-resnet34-1200-onnx](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/public/ssd-resnet34-1200-onnx) | ssd-resnet34 onnx model | object detection | 1200x1200 |
 | [yolov11](https://github.com/ultralytics/ultralytics) | Yolov11 | object detection | 640x640 |
-| [yolov26n](https://huggingface.co/openvision/yolo26-n) | Yolov26 Nano | object detection | 640x640 |
 
 </details>
 
@@ -107,6 +106,17 @@ hardware. For comparison on boost factors for different network models
 and a selection of Intel® CPU architectures, including AVX-2 with Intel®
 Core™ i7-8700T, and AVX-512 (VNNI) with Intel® Xeon® 5218T and Intel®
 Xeon® 8270, refer to the [Model Accuracy for INT8 and FP32 Precision](model-accuracy-int8-fp32.md)
+
+</details>
+
+<details>
+<summary>Where can I search for OpenVINO™ performance results based on HW-platforms?</summary>
+
+The website format has changed in order to support more common
+approach of searching for the performance results of a given neural
+network model on different HW-platforms. As opposed to reviewing
+performance of a given HW-platform when working with different neural
+network models.
 
 </details>
 

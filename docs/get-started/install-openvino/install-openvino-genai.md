@@ -59,42 +59,30 @@ just use the OpenVINO GenAI package instead:
 <Tabs>
   <TabItem value="x86-64" label="x86_64">
   <Tabs>
-    <TabItem value="ubuntu-26" label="Ubuntu 26.04">
-    ```bash
-    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/linux/openvino_genai_ubuntu26_2026.4.1.0_x86_64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-    tar -xf openvino_genai_2026.4.1.0.tgz
-    ```
-    </TabItem>
     <TabItem value="ubuntu-24" label="Ubuntu 24.04">
     ```bash
-    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/linux/openvino_genai_ubuntu24_2026.4.1.0_x86_64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-    tar -xf openvino_genai_2026.4.1.0.tgz
+    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/linux/openvino_genai_ubuntu24_2026.1.0.0_x86_64.tar.gz --output openvino_genai_2026.1.0.0.tgz
+    tar -xf openvino_genai_2026.1.0.0.tgz
     ```
     </TabItem>
     <TabItem value="ubuntu-22" label="Ubuntu 22.04">
     ```bash
-    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/linux/openvino_genai_ubuntu22_2026.4.1.0_x86_64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-    tar -xf openvino_genai_2026.4.1.0.tgz
+    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/linux/openvino_genai_ubuntu22_2026.1.0.0_x86_64.tar.gz --output openvino_genai_2026.1.0.0.tgz
+    tar -xf openvino_genai_2026.1.0.0.tgz
     ```
     </TabItem>
-    <TabItem value="rhel-9" label="RHEL 9">
+    <TabItem value="ubuntu-20" label="Ubuntu 20.04">
     ```bash
-    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/linux/openvino_genai_rhel9_2026.4.1.0_x86_64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-    tar -xf openvino_genai_2026.4.1.0.tgz
-    ```
-    </TabItem>
-    <TabItem value="rhel-8" label="RHEL 8">
-    ```bash
-    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/linux/openvino_genai_rhel8_2026.4.1.0_x86_64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-    tar -xf openvino_genai_2026.4.1.0.tgz
+    curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/linux/openvino_genai_ubuntu20_2026.1.0.0_x86_64.tar.gz  --output openvino_genai_2026.1.0.0.tgz
+    tar -xf openvino_genai_2026.1.0.0.tgz
     ```
     </TabItem>
   </Tabs>
   </TabItem>
   <TabItem value="arm-64" label="ARM 64-bit">
   ```bash
-  curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/linux/openvino_genai_ubuntu22_2026.4.1.0_arm64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-  tar -xf openvino_genai_2026.4.1.0.tgz
+  curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/linux/openvino_genai_ubuntu20_2026.1.0.0_arm64.tar.gz --output openvino_genai_2026.1.0.0.tgz
+  tar -xf openvino_genai_2026.1.0.0.tgz
   ```
   </TabItem>
 </Tabs>
@@ -103,16 +91,22 @@ just use the OpenVINO GenAI package instead:
 
 ```bash
 cd <user_home>/Downloads
-curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/windows/openvino_genai_windows_2026.4.1.0_x86_64.zip --output openvino_genai_2026.4.1.0.zip
+curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/windows/openvino_genai_windows_2026.1.0.0_x86_64.zip --output openvino_genai_2026.1.0.0.zip
 ```
 
 ### macOS
 
 <Tabs>
+  <TabItem value="x86-64" label="x86, 64-bit">
+  ```bash
+  curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/macos/openvino_genai_macos_12_6_2026.1.0.0_x86_64.tar.gz --output openvino_genai_2026.1.0.0.tgz
+  tar -xf openvino_genai_2026.1.0.0.tgz
+  ```
+  </TabItem>
   <TabItem value="arm-64" label="ARM, 64-bit">
   ```bash
-  curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.4.1/macos/openvino_genai_macos_12_6_2026.4.1.0_arm64.tar.gz --output openvino_genai_2026.4.1.0.tgz
-  tar -xf openvino_genai_2026.4.1.0.tgz
+  curl -L https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.1/macos/openvino_genai_macos_12_6_2026.1.0.0_arm64.tar.gz --output openvino_genai_2026.1.0.0.tgz
+  tar -xf openvino_genai_2026.1.0.0.tgz
   ```
   </TabItem>
 </Tabs>

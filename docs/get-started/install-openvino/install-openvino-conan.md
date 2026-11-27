@@ -37,7 +37,7 @@ For production deployments and product integration, we recommend using officiall
    
    ```bash
    [requires]
-   openvino/2026.3.0
+   openvino/2026.1.0
    [generators]
    CMakeDeps
    CMakeToolchain

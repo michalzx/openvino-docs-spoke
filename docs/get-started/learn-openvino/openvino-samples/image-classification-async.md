@@ -193,7 +193,6 @@ You can place labels in `.labels` file near the model to get pretty output.
   #include <sys/stat.h>
 
   #include <condition_variable>
-  #include <exception>
   #include <fstream>
   #include <map>
   #include <memory>

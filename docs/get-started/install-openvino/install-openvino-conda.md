@@ -45,7 +45,7 @@ For production deployments and product integration, we recommend using officiall
 3. Install the OpenVINO Runtime package:
    
    ```bash
-   conda install -c conda-forge openvino=2026.3.1
+   conda install -c conda-forge openvino=2026.1.0
    ```
 
 Congratulations! You've just Installed OpenVINO! For some use cases you may still
@@ -130,7 +130,7 @@ Once OpenVINO Runtime is installed via Conda, you can remove it, using the follo
 with the proper OpenVINO version number:
 
 ```bash
-conda remove openvino=2026.3.1
+conda remove openvino=2026.1.0
 ```
 
 If you have installed specific components of OpenVINO, you can remove them, using:

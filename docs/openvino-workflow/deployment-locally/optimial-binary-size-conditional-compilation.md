@@ -210,7 +210,7 @@ cmake --build .
 
 ## How to Enable Conditional Compilation on Windows
 
-Find detailed information in the Building OpenVINO static libraries [document](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/static_libraries.md) .
+Find detailed information in the Building OpenVINO static libraries [document](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/static_libaries.md) .
 
 ### Stage 1: Selective build analyzed stage
 

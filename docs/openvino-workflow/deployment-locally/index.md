@@ -23,7 +23,7 @@ Note that [running inference in OpenVINO Runtime](../running-inference/index.md)
 - Grab a necessary functionality of OpenVINO together with your application, also called "local distribution":
   
   - using the [local distribution](local-distribution-libraries.md) approach;
-  - using [a static version of OpenVINO Runtime linked to the final app](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/static_libraries.md).
+  - using [a static version of OpenVINO Runtime linked to the final app](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/static_libaries.md).
 
 The table below shows which distribution type can be used for what target operating system:
 
@@ -34,7 +34,7 @@ The table below shows which distribution type can be used for what target operat
 | Docker images | Ubuntu 20.04, 22.04, 24.04 (64-bit); Red Hat Enterprise Linux 8, 64-bit |
 | PyPI (PIP package manager) | See [https://pypi.org/project/openvino](https://pypi.org/project/openvino) |
 | [Libraries for Local Distribution](local-distribution-libraries.md) | All operating systems |
-| [Build OpenVINO statically and link to the final app](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/static_libraries.md) | All operating systems |
+| [Build OpenVINO statically and link to the final app](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/static_libaries.md) | All operating systems |
 
 ## Granularity of Major Distribution Types
 

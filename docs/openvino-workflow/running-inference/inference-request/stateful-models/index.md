@@ -62,7 +62,7 @@ from the application code to OpenVINO and all related internal work is hidden fr
 
 There are three methods of turning an OpenVINO model into a stateful one:
 
-- [Optimum-Intel](pathname:///openvino/docs/openvino-workflow-generative/inference-with-optimum-intel/) - the most user-friendly option. All necessary optimizations
+- [Optimum-Intel](../../../../openvino-workflow-generative/inference-with-optimum-intel.md) - the most user-friendly option. All necessary optimizations
   are recognized and applied automatically. The drawback is, the tool does not work with all
   models.
 - [MakeStateful transformation](obtaining-stateful-openvino-model.md#ov-ug-make-stateful) - enables the user to choose which
@@ -225,3 +225,4 @@ sequences.
 You can find more examples demonstrating how to work with states in other articles:
 
 - [LLaVA-NeXT Multimodal Chatbot notebook](https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/llava-next-multimodal-chatbot)
+- [Serving Stateful Models with OpenVINO Model Server](../../../../../model-server/ovms_docs_stateful_models)

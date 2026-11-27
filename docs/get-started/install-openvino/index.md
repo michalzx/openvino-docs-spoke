@@ -1,21 +1,21 @@
 ---
 sidebar_position: 1
-sidebar_label: "Install OpenVINO™ 2026.4"
+sidebar_label: "Install OpenVINO™ 2026.1"
 description: "install OpenVINO Runtime package, using the distribution channel of your choice."
 ---
 
-# Install OpenVINO™ 2026.4
+# Install OpenVINO™ 2026.1
 
 import SelectorFrame from './SelectorFrame';
 
 
-<SelectorFrame src="/openvino/_static/selector-tool/selector-30c413f.html" title="Download Intel® Distribution of OpenVINO™ Toolkit" />
+<SelectorFrame src="/openvino/_static/selector-tool/selector-eddbc8f.html" title="Download Intel® Distribution of OpenVINO™ Toolkit" />
 
-OpenVINO 2026.4, described here, is not a Long-Term-Support version!
+OpenVINO 2026.1, described here, is not a Long-Term-Support version!
 All currently supported versions are:
 
-- 2026.4.1 (development)
-- 2025.4.1 (maintenance)
+- 2026.1 (development)
+- 2024.6 (maintenance)
 
 <details>
 <summary>Effortless GenAI integration with OpenVINO GenAI</summary>

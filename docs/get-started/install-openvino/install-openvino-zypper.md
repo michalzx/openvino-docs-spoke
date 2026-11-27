@@ -98,7 +98,7 @@ To uninstall OpenVINO Runtime via ZYPPER, run the following command based on you
   For example:
 
   ```bash
-  sudo zypper remove *openvino-2026.3.1*
+  sudo zypper remove *openvino-2026.1.0*
   ```
   </TabItem>
 </Tabs>
