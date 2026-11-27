@@ -19,31 +19,12 @@ Test definitions are split into tests class declaration (see `src/tests/function
 
 - From the declaration of convolution test class we can see that it's a parametrized GoogleTest based class with the `convLayerTestParamsSet` tuple of parameters:
 
-```cpp
-typedef std::tuple<
-        std::vector<size_t>,    // Kernel size
-        std::vector<size_t>,    // Strides
-        std::vector<ptrdiff_t>, // Pad begin
-        std::vector<ptrdiff_t>, // Pad end
-        std::vector<size_t>,    // Dilation
-        size_t,                 // Num out channels
-        ov::op::PadType         // Padding type
-> convSpecificParams;
-typedef std::tuple<
-        convSpecificParams,
-        ov::element::Type,        // Model type
-        std::vector<InputShape>,  // Input shapes
-        std::string               // Device name
-> convLayerTestParamsSet;
+> **Conversion warning:** unresolved doxygensnippet; original RST follows.
 
-class ConvolutionLayerTest : public testing::WithParamInterface<convLayerTestParamsSet>,
-                             virtual public ov::test::SubgraphBaseTest {
-public:
-    static std::string getTestCaseName(const testing::TestParamInfo<convLayerTestParamsSet>& obj);
-
-protected:
-    void SetUp() override;
-};
+```rst
+.. doxygensnippet:: src/tests/functional/shared_test_classes/include/shared_test_classes/single_op/convolution.hpp
+   :language: cpp
+   :fragment: [test_convolution:definition]
 ```
 
 - Based on that, define a set of parameters for `Template` plugin functional test instantiation:

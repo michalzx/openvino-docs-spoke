@@ -126,9 +126,15 @@ Both the allocation pointer and its size must be aligned to the standard page si
 **2. Allocation Lifetime (Critical)**
 The allocation must remain valid **until ALL** of the following have occurred:
 
-- All inference requests using this remote tensor have completed execution, **AND**
-- All inference requests using this remote tensor have been destroyed, **AND**
-- The remote tensor has been destroyed
+> **Conversion warning:** RST parser message; original RST follows.
+
+```rst
+/home/michalx/openvino-versions/ov-2026.4/docs/articles_en/openvino-workflow/running-inference/inference-devices-and-modes/npu-device/remote-tensor-api-npu-plugin.rst:140: (ERROR/3) Unexpected indentation.
+```
+
+> - All inference requests using this remote tensor have completed execution, **AND**
+> - All inference requests using this remote tensor have been destroyed, **AND**
+> - The remote tensor has been destroyed
 
 Failure to maintain the allocation for the entire lifecycle will result in undefined behavior and potential crashes.
 :::
