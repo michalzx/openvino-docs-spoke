@@ -138,7 +138,6 @@ Then, it processes and reports performance results.
 
   #include <algorithm>
   #include <condition_variable>
-  #include <exception>
   #include <string>
   #include <vector>
 

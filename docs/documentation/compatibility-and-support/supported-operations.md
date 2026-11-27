@@ -99,10 +99,6 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
         <td></td>
       </tr>
       <tr>
-        <td>aten::_transformer_encoder_layer_fwd</td>
-        <td></td>
-      </tr>
-      <tr>
         <td>aten::_unique2</td>
         <td></td>
       </tr>
@@ -9210,7 +9206,6 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
   | LogSoftmax |  |
   | Loop |  |
   | LpNormalization |  |
-  | LpPool |  |
   | LRN |  |
   | LSTM |  |
   | MatMul |  |
@@ -9288,7 +9283,6 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
   | STFT |  |
   | Sub |  |
   | Sum |  |
-  | Swish |  |
   | Tan |  |
   | Tanh |  |
   | ThresholdedRelu |  |
@@ -9337,8 +9331,6 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
   | Fused\_Conv |  |
   | FusedGemm |  |
   | FusedMatMul |  |
-  | GatherBlockQuantized |  |
-  | GroupQueryAttention |  |
   | MatMulIntegerToFloat |  |
   | MatMulNBits |  |
   | Pad |  |
