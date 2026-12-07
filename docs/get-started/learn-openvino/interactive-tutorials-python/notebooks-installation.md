@@ -23,13 +23,13 @@ The table below lists the supported operating systems and Python versions.
 
 | Supported Operating System (64-bit) | [Python Version<br/>(64-bit<br/>)](https://www.python.org/) |
 | --- | --- |
-| Ubuntu 20.04 LTS, 64-bit | 3.10, 3.11, 3.12 |
-| Red Hat Enterprise Linux 8 | 3.10, 3.11, 3.12, 3.13, 3.14 |
-| CentOS 7, 64 bit | 3.10, 3.11, 3.12, 3.13, 3.14 |
-| macOS 10.15.x versions or higher | 3.10, 3.11, 3.12, 3.13, 3.14 |
-| Windows 10, 64-bit Pro, Enterprise | 3.10, 3.11, 3.12, 3.13, 3.14 |
-| Windows 10, 64-bit Pro, Enterprise<br/>or Education editions | 3.10, 3.11, 3.12 |
-| Windows Server 2016 or higher | 3.10, 3.11, 3.12 |
+| Ubuntu 20.04 LTS, 64-bit | 3.11, 3.12 |
+| Red Hat Enterprise Linux 8 | 3.11, 3.12, 3.13, 3.14, 3.15 |
+| CentOS 7, 64 bit | 3.11, 3.12, 3.13, 3.14, 3.15 |
+| macOS 10.15.x versions or higher | 3.11, 3.12, 3.13, 3.14, 3.15 |
+| Windows 10, 64-bit Pro, Enterprise | 3.11, 3.12, 3.13, 3.14, 3.15 |
+| Windows 10, 64-bit Pro, Enterprise<br/>or Education editions | 3.11, 3.12 |
+| Windows Server 2016 or higher | 3.11, 3.12 |
 
 OpenVINO Notebooks also require Git. Follow the guide below for your
 operating system or environment.
@@ -40,7 +40,7 @@ operating system or environment.
   <TabItem value="windows" label="Windows">
   1. **Install Python**
      
-     Download 64 bit version of Python software (3.10 - 3.14) from [python.org](https://www.python.org/downloads/windows/)
+     Download 64 bit version of Python software (3.11 - 3.15) from [python.org](https://www.python.org/downloads/windows/)
      
      Run the installer by double clicking it. Follow the installation steps to set
      up the software.
@@ -144,7 +144,7 @@ operating system or environment.
   3. **Install Python and dependencies**
      
      ```console
-     brew install python@3.10
+     brew install python@3.11
      brew install protobuf
      
      # optional but recommended
@@ -429,7 +429,7 @@ operating system or environment.
   1. Create a Conda environment
      
      ```console
-     conda create --name openvino_env python=3.9 -y
+     conda create --name openvino_env python=3.11 -y
      ```
   2. Activate the environment
      
@@ -538,13 +538,13 @@ operating system or environment.
      ```text
      apt update
      apt install build-essential -y
-     apt install libpython3.10-dev -y
+     apt install libpython3.11-dev -y
      apt install libgl1-mesa-glx -y
      ```
   2. **Setup OpenVINO conda environment.**
      
      ```text
-     conda create --name openvino_env python=3.10
+     conda create --name openvino_env python=3.11
      conda activate openvino_env
      conda install ipykernel
      set PATH="/anaconda/envs/openvino_env/bin;%PATH%"

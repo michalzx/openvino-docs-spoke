@@ -79,6 +79,10 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
         <td></td>
       </tr>
       <tr>
+        <td>aten::_fake_quantize_learnable_per_channel_affine</td>
+        <td>grad_factor is ignored: it only affects gradients.</td>
+      </tr>
+      <tr>
         <td>aten::_native_multi_head_attention</td>
         <td></td>
       </tr>
@@ -640,6 +644,14 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
       </tr>
       <tr>
         <td>aten::fmod</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>aten::fractional_max_pool2d</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>aten::fractional_max_pool3d</td>
         <td></td>
       </tr>
       <tr>
@@ -9218,6 +9230,7 @@ Data as of OpenVINO 2025.4.1 (December 18, 2025).
   | Max |  |
   | MaxPool |  |
   | MaxRoiPool |  |
+  | MaxUnpool |  |
   | Mean |  |
   | MeanVarianceNormalization |  |
   | Min |  |

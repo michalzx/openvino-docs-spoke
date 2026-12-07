@@ -24,18 +24,20 @@ This community-maintained distribution channel is provided to help users explore
 Please note that accuracy, performance, and behavior may differ from officially supported OpenVINO distributions, and are not guaranteed by the OpenVINO team in this channel. Due to the community-driven nature of this distribution channel, the OpenVINO team does not guarantee timely updates aligned with official releases, nor update availability for all OpenVINO versions.
 
 For production deployments and product integration, we recommend using officially supported distribution channels (for example, official S3 archives or PyPI packages), which provide validated builds and defined guarantees.
+
+Packages in this community channel may become available some time after the official OpenVINO release. If the latest OpenVINO version is not yet available, use an official distribution channel or the previous version.
 :::
 
 ## Installing OpenVINO Runtime with Anaconda Package Manager
 
-1. Set up the Anaconda environment (Python 3.10 used as an example):
+1. Set up the Anaconda environment (Python 3.14 used as an example):
    
    ```bash
-   conda create --name py310 python=3.10
+   conda create --name py314 python=3.14
    ```
    
    ```bash
-   conda activate py310
+   conda activate py314
    ```
 2. Update it to the latest version:
    
@@ -45,7 +47,7 @@ For production deployments and product integration, we recommend using officiall
 3. Install the OpenVINO Runtime package:
    
    ```bash
-   conda install -c conda-forge openvino=2026.3.1
+   conda install -c conda-forge openvino=2026.5.0
    ```
 
 Congratulations! You've just Installed OpenVINO! For some use cases you may still
@@ -80,7 +82,7 @@ This step ensures that all the environment variables are set correctly for succe
 To reactivate your Conda environment, execute the following command:
 
 ```bash
-conda activate py310
+conda activate py314
 ```
 
 Once you have reactivated your Conda environment, make sure that all the necessary environment
@@ -130,7 +132,7 @@ Once OpenVINO Runtime is installed via Conda, you can remove it, using the follo
 with the proper OpenVINO version number:
 
 ```bash
-conda remove openvino=2026.3.1
+conda remove openvino=2026.5.0
 ```
 
 If you have installed specific components of OpenVINO, you can remove them, using:

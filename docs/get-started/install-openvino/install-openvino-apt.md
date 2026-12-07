@@ -103,7 +103,7 @@ Before installing OpenVINO, see the
      For example:
      
      ```bash
-     sudo apt install openvino-2026.4.1
+     sudo apt install openvino-2026.5.0
      ```
   </TabItem>
 </Tabs>
@@ -167,7 +167,7 @@ To uninstall OpenVINO Runtime via APT, run the following command based on your n
   For example:
 
   ```bash
-  sudo apt autoremove openvino-2026.4.1
+  sudo apt autoremove openvino-2026.5.0
   ```
   </TabItem>
 </Tabs>

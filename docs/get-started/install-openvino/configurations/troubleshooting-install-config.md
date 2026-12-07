@@ -71,7 +71,7 @@ get_version()
 <summary>Check the versions of Python and PIP</summary>
 
 To check your Python version, run `python -VV` or `python --version`. The supported
-Python versions are 64-bit, between 3.10 and 3.14. If your Python version does not meet the
+Python versions are 64-bit, between 3.11 and 3.15. If your Python version does not meet the
 requirements, you need to upgrade:
 
 - For Windows, **do not install Python from the Windows Store** as it can cause issues.

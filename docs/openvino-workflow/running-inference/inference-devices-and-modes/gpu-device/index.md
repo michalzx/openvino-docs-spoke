@@ -15,6 +15,7 @@ For an in-depth description of the GPU plugin, see:
 
 - [GPU plugin developer documentation](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/README.md)
 - [OpenVINO Runtime GPU plugin source files](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/)
+- [GPU plugin Level Zero support (experimental)](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/docs/gpu_plugin_with_level_zero.md)
 - [Start AI Development with Intel](https://www.intel.com/content/www/us/en/developer/topic-technology/artificial-intelligence/overview.html)
 
 The GPU plugin is a part of the Intel® Distribution of OpenVINO™ toolkit. For more information on how to configure a system to use it, see the [GPU configuration](../../../../get-started/install-openvino/configurations/configurations-intel-gpu.md).
@@ -436,10 +437,17 @@ All parameters must be set before calling `ov::Core::compile_model()` in order t
 - `ov::hint::performance_mode`
 - `ov::intel_gpu::disable_winograd_convolution`
 - `ov::intel_gpu::enable_loop_unrolling`
+- `ov::intel_gpu::offload_ratio`
 - `ov::intel_gpu::hint::enable_sdpa_optimization`
 - `ov::intel_gpu::hint::host_task_priority`
 - `ov::intel_gpu::hint::queue_priority`
 - `ov::intel_gpu::hint::queue_throttle`
+
+Setting `ov::intel_gpu::offload_ratio` above zero automatically enables weightless
+caching and selects `ov::CacheMode::OPTIMIZE_SIZE`. Explicitly disabling weightless
+caching or selecting `ov::CacheMode::OPTIMIZE_SPEED` is not supported with offloading,
+including when importing a compiled model or loading it from cache.
+MoE offloading requires a valid weights file and the corresponding constant offsets.
 
 ### Read-only Properties
 
@@ -461,6 +469,15 @@ All parameters must be set before calling `ov::Core::compile_model()` in order t
 - `ov::intel_gpu::execution_units_count`
 - `ov::intel_gpu::memory_statistics`
 - `ov::intel_gpu::uarch_version`
+
+:::note
+`ov::intel_gpu::device_total_mem_size` and `ov::intel_gpu::device_max_alloc_mem_size`
+(`GPU_DEVICE_TOTAL_MEM_SIZE` and `GPU_DEVICE_MAX_ALLOC_MEM_SIZE`) report the
+device's total and maximum single-allocation memory limits. For guidance on
+avoiding and troubleshooting out-of-memory and allocation errors on GPU,
+including iGPU-specific platform considerations, see
+[Managing iGPU Memory Allocation for OpenVINO Inference](../../optimize-inference/managing-igpu-memory-usage.md).
+:::
 
 ## Limitations
 

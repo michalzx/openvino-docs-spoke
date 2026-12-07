@@ -141,24 +141,76 @@ to import a backend specific graph later in the `Plugin::import_model` method:
 void ov::template_plugin::CompiledModel::export_model(std::ostream& model_stream) const {
     OV_ITT_SCOPED_TASK(itt::domains::TemplatePlugin, "CompiledModel::export_model");
 
-    std::stringstream xmlFile, binFile;
-    ov::pass::Serialize serializer(xmlFile, binFile);
-    serializer.run_on_model(m_model);
+    if (m_cfg.export_hsm_format) {
+        ov::AnyMap cache_options;
+        const auto caching_properties = get_property(ov::internal::caching_properties.name());
+        for (const auto& name : caching_properties.as<decltype(ov::internal::caching_properties)::value_type>()) {
+            cache_options.emplace(name, get_property(name));
+        }
+        HsmWriterHandler handler{m_model, m_cfg, cache_options, get_template_plugin()->get_runtime_requirements()};
+        auto writer = ov::runtime::hsm::DeferredWriter::open(model_stream);
+        OPENVINO_ASSERT(writer, "TEMPLATE: cannot open HSM writer, the export stream must be seekable");
+        writer->add_sections({&handler});
+        const auto error = writer->finalize();
+        OPENVINO_ASSERT(!error, "TEMPLATE: HSM export failed: ", error.message());
+    } else {
+        std::stringstream xmlFile, binFile;
+        ov::pass::Serialize serializer(xmlFile, binFile);
+        serializer.run_on_model(m_model);
 
-    auto m_constants = binFile.str();
-    auto m_model = xmlFile.str();
+        auto m_constants = binFile.str();
+        auto m_model = xmlFile.str();
 
-    auto dataSize = static_cast<std::uint64_t>(m_model.size());
-    model_stream.write(reinterpret_cast<char*>(&dataSize), sizeof(dataSize));
-    model_stream.write(m_model.c_str(), dataSize);
-
-    if (m_cfg.cache_mode == CacheMode::OPTIMIZE_SPEED) {
-        dataSize = static_cast<std::uint64_t>(m_constants.size());
+        auto dataSize = static_cast<std::uint64_t>(m_model.size());
         model_stream.write(reinterpret_cast<char*>(&dataSize), sizeof(dataSize));
-        model_stream.write(reinterpret_cast<char*>(&m_constants[0]), dataSize);
+        model_stream.write(m_model.c_str(), dataSize);
+
+        if (m_cfg.cache_mode == CacheMode::OPTIMIZE_SPEED) {
+            dataSize = static_cast<std::uint64_t>(m_constants.size());
+            model_stream.write(reinterpret_cast<char*>(&dataSize), sizeof(dataSize));
+            model_stream.write(reinterpret_cast<char*>(&m_constants[0]), dataSize);
+        }
     }
 }
 ```
+
+By default, the Template plugin exports an HSM blob: a container of sections. The export stream must be
+seekable. The blob has these sections:
+
+- model id and runtime requirements
+- compiled options: the values of the properties listed by `ov::internal::caching_properties` and
+  `ov::weights_path`, if it is set
+- model structure (XML) and weights
+- blob info, which tells if the weights are stored in the blob
+
+The plugin adds the sections with a handler that implements `ov::runtime::hsm::ISectionWriterHandler`.
+Small sections are kept in memory. The model structure and the weights are written to the stream
+while the model is serialized, so the plugin does not make a second copy of them.
+
+```cpp
+void HsmWriterHandler::handle_section(runtime::hsm::IWriter& writer) const {
+    const auto add_slot = [&writer](uint32_t key, const Slot& slot) {
+        OPENVINO_ASSERT(slot.add_to(writer), "TEMPLATE: cannot add HSM section ", key);
+    };
+
+    // Weights first: the serialization pass streams them before the structure section is written.
+    const auto weights_key = hsm::section_key(hsm::weights);
+    if (const auto weights = m_encoders.find(weights_key); weights != m_encoders.end()) {
+        add_slot(weights->first, weights->second);
+    }
+    for (const auto& [key, slot] : m_encoders) {
+        if (key != weights_key) {
+            add_slot(key, slot);
+        }
+    }
+}
+```
+
+When the model is compiled with `ov::cache_mode(ov::CacheMode::OPTIMIZE_SIZE)`, the weights section
+is not written. On import, the weights are restored from `ov::weights_path`.
+
+To write the legacy layout instead, set `ov::template_plugin::export_hsm_format` to `false`.
+This is a transition switch and is removed together with the legacy format.
 
 ### create\_sync\_infer\_request()
 
@@ -244,6 +296,8 @@ ov::Any ov::template_plugin::CompiledModel::get_property(const std::string& name
     } else if (ov::runtime_requirements == name) {
         // A real plugin would encode compilation capabilities.
         return std::string(get_template_plugin()->get_runtime_requirements());
+    } else if (ov::internal::caching_properties == name || ov::device::architecture == name) {
+        return get_plugin()->get_property(name, {});
     } else if (ov::supported_properties == name) {
         auto ro_properties = default_ro_properties();
         auto rw_properties = default_rw_properties();
